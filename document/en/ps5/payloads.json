@@ -66,12 +66,12 @@
     },
     {
       "name": "pldmgr",
-      "filename": "pldmgr_v0.6.4.elf",
-      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.4/pldmgr_v0.6.4.elf",
+      "filename": "pldmgr_v0.6.5.elf",
+      "url": "https://github.com/itsPLK/ps5-payload-manager/releases/download/v0.6.5/pldmgr_v0.6.5.elf",
       "description": "PS5 payload manager. Runs on PS5 as a web server.",
-      "version": "0.6.4",
+      "version": "0.6.5",
       "category": "Tools",
-      "checksum": "0d88b76560f14a704eac9bdd90d4cf73dd156e08e72a6ee6e15bb46d41f32528"
+      "checksum": "f1ae270dd4dfafba1a8f186f8437d0c0821fa4eaf9a91ddd25846a9da498102d"
     },
     {
       "name": "Elf Arsenal",
