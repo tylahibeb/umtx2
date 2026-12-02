@@ -29,6 +29,24 @@
       "checksum": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8"
     },
     {
+      "name": "GTA VI FPS Unlocker",
+      "filename": "GTAVI.UnlockFPS_v1.30.elf",
+      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.30/GTAVI.UnlockFPS_v1.30.elf",
+      "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
+      "version": "1.30",
+      "category": "Game",
+      "checksum": "bd29e3fda4bad8d009454e6490350ad32db6410a3f77d6514d9e242d6df10dd0"
+    },
+    {
+      "name": "VI-Patch",
+      "filename": "vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.1/vi-patch.elf",
+      "description": "GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.",
+      "version": "1.9.1",
+      "category": "Game",
+      "checksum": "38334bccd19fa12fe86b430b41873c0c635ec558c51f3ff53f03a487fa48eb2b"
+    },
+    {
       "name": "HearBridge PS5",
       "filename": "HearBridge-1.4.3.elf",
       "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.3/HearBridge-1.4.3.elf",

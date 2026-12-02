@@ -1,0 +1,225 @@
+{
+  "license": {
+    "type": "Unknown",
+    "url": ""
+  },
+  "id": "vi-patch",
+  "displayTitle": "VI-Patch",
+  "description": "GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.",
+  "authors": [
+    "ZiZc3"
+  ],
+  "projectUrl": "https://github.com/ZiZc3/VI-Patch",
+  "sourceRepo": "ZiZc3/VI-Patch",
+  "toPort": 9021,
+  "versions": [
+    {
+      "version": "1.9.1",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9.1/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.1/vi-patch.elf",
+      "hash": "38334bccd19fa12fe86b430b41873c0c635ec558c51f3ff53f03a487fa48eb2b",
+      "fileSize": 979424,
+      "releaseDate": "2026-12-02",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Removes the camera shake when **shooting**, from **explosions** and while **driving fast**.",
+        "**Custom radio** now has its own **[VI](https://github.com/ZiZc3/VI-Patch/blob/main/src/icon/custom-icon-flat.png)** icon in the radio wheel.",
+        "**Song name in the wheel:** the wheel shows the song that is playing on Custom.",
+        "**Skip in the wheel:** with the radio wheel open on Custom, **R2** = next song, **L2** = previous song.",
+        "**Live broadcast:** Custom keeps running while you listen to another station, like a real radio station. Come back and you hear where it is now.",
+        "**Same loudness:** every song plays at the same loudness as the game's own stations, so loud and quiet songs don't jump around anymore.",
+        "Run the vi-patch payload then go to `/data/vi-patch/vipatch.txt` and make sure `Custom radio` is set to 1.",
+        "Put **MP3, FLAC, OGG or WAV** files in `/data/vi-patch/radio/` or create a folder called `radio` on a USB drive and use it.",
+        "Thanks to [lowbit](https://github.com/lowbit): song name, R2 / L2 skip, live broadcast and loudness are based on his work #122.",
+        "---"
+      ]
+    },
+    {
+      "version": "1.9",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9/vi-patch.elf",
+      "hash": "42d1d52c60ed69eb5b3e9470e4635f28bd6ab51d18975e0fa9d2dbb1c3e48994",
+      "fileSize": 879544,
+      "releaseDate": "2026-12-01",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Aim by moving your controller.** Hold **L2**.",
+        "Works in **third person**, **first person** and when **aiming down sights** too (first person + gun + **R3** for aiming down sights).",
+        "**Payload:** turn it on in the **VI-PATCH** tab \u2192 **Camera** \u2192 **Gyro Aim** (off by default).",
+        "**Gyro aim** works on XML too.",
+        "A color look for the whole game from the **VI-PATCH** tab \u2192 **Picture**:",
+        "**Color Filter** (Vice Neon, Miami Pink, Mexico Filter, Golden Hour, Synthwave, Noir, Old Film, Night Vision, Bleach, Cold Blue, Matrix) and **Filter Strength**.",
+        "See previews of every look [**here**](https://github.com/ZiZc3/VI-Patch/tree/main/images/color-filter)",
+        "Made By [**SoftCastleCode**](https://github.com/SoftCastleCode).",
+        "The first-person view can be set in the game's own settings: Settings \u2192 Camera \u2192 First Person \u2192 Field of View.",
+        "For more than the game allows, use the new First Person FOV row in the new Camera section of the VI-PATCH tab: up to 400 %."
+      ]
+    },
+    {
+      "version": "1.8",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.8/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.8/vi-patch.elf",
+      "hash": "d29cb6e283ec9a23baefe02696c6885bccea960e841141611678450d0ed64d06",
+      "fileSize": 844496,
+      "releaseDate": "2026-12-01",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "A new **Custom** station in the radio wheel that plays **your own music**.",
+        "Run the vi-patch payload then go to `/data/vi-patch/vipatch.txt` and make sure `Custom radio` is set to 1.",
+        "Put **MP3, FLAC, OGG or WAV** files in `/data/vi-patch/radio/` or create a folder called `radio` on a USB drive and use it.",
+        "In a car, open radio menu and pick **Custom** its has no icon.",
+        "**L3 + D-pad Right / Left** = next / previous song.",
+        "New songs are found every time the game starts.",
+        "Tested on game version 01.002.001 only.",
+        "**Custom radio**: sometimes, right after loading a save, your **own car** can start on Custom by itself, so your music plays while the radio looks off. Turn the radio on and off once to fix it.",
+        "When you select **Custom** from the radio menu, the audio continues playing even while navigating in-game menus or when the game is paused.",
+        "Removes the bloom glow around lights, the sun and the sky."
+      ]
+    },
+    {
+      "version": "1.7.5",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.7.5/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.7.5/vi-patch.elf",
+      "hash": "5482c22754c93d501d875e4a4f6608dd1659ec22399960d904dcd2ffa62afe1c",
+      "fileSize": 203480,
+      "releaseDate": "2026-11-30",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Fully removes motion blur**: The game's own Motion Blur setting only lowers it, this takes it all the way to zero.",
+        "**XML**: turn on **No Motion Blur** and start the game.",
+        "**Payload only**: a new **No Motion Blur** row in the **VI-PATCH** tab in-game settings.",
+        "Use the XML **or** the payload, not both.",
+        "**60 FPS at 60 Hz**, or **120 FPS at 120 Hz** (forced on in PS Patch System settings).",
+        "Use only one FPS Patch (Unlock FPS, 60 FPS or 40 FPS).",
+        "By **ZiZc3, [Criminal](https://github.com/TheaCriminal) and [HSgod](https://github.com/HSgod)**",
+        "---",
+        "**Use either the XML or the payload, not both.**",
+        "Send `vi-patch.elf` with your payload loader."
+      ]
+    },
+    {
+      "version": "1.7",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.7/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.7/vi-patch.elf",
+      "hash": "86e7ee2217b0e78788663be3e9a4bd89e9e9f53b318d648cbf37a4914f749e81",
+      "fileSize": 203352,
+      "releaseDate": "2026-11-29",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**A new tab in the game's own Settings menu**: **VI-PATCH** is now the first tab.",
+        "Weather: Sunny, Clear, Clouds, Overcast, Fog, Rain, Thunderstorm, Hurricane, Hail, Sandstorm\u2026",
+        "Time of Day: 1\u201324 sets the clock to that hour, time keeps running.",
+        "No Vignette",
+        "No Dark Edges",
+        "No Depth of Field",
+        "No Lens Flare",
+        "Ultrawide 21:9, 32:9",
+        "Skip Intro Logos",
+        "**Experimental** Uncensored Patch."
+      ]
+    },
+    {
+      "version": "1.6",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.6/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.6/vi-patch.elf",
+      "hash": "3f62f1ccf8afba62bb2ebb7c8c4de74e0b0584eec1d5e75f4764c7ccbc7facf6",
+      "fileSize": 169720,
+      "releaseDate": "2026-11-29",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "Restores entire sections of the Settings menu that are hidden in the game, mostly first person settings.",
+        "**Camera \u2192 First Person**: Field of View, Vehicle Field of View, Camera Auto Level, Head Bob, First Person Ragdoll, First Person in Cover, First Person in Vehicles, First Person Hood Camera, Underwater.",
+        "**Controller \u2192 First Person Aim and Look**: horizontal / vertical look sensitivity, horizontal / vertical aim sensitivity, look and aim acceleration, plus the mouse settings.",
+        "**Camera \u2192 Underwater**: Vertical Follow Speed.",
+        "The settings work in game and are saved like any other setting.",
+        "Works only with VI-Patch payload.",
+        "Removes the darkening at the top, bottom and sides of the screen. works together with **No Vignette**. Research and patch by [OverkillLabs3](https://github.com/OverkillLabs3).",
+        "For **PS5 Pro** users: the game uses the base PS5 graphics preset, for more FPS.",
+        "**PS5 preset on PS5 Pro with TAA**: the most FPS.",
+        "**PS5 preset on PS5 Pro with PSSR**: keeps the Pro's PSSR upscaler."
+      ]
+    },
+    {
+      "version": "1.5",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.5/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.5/vi-patch.elf",
+      "hash": "137b5a337ad99c631f842c3122b4545651ec1f221d2c049e114334015587c249",
+      "fileSize": 152792,
+      "releaseDate": "2026-11-28",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**40 FPS**: locks the game at a steady 40 FPS. Needs 120 Hz output enabled on in PS Patch System settings for XML or VI-Patch payload to work.",
+        "**Weather fix v3**: all weather plans in a fixed order, so every type (even hurricanes) came up about equally often. This one work as rockstar intended using Rockstar's own season list.",
+        "**Uncensored Experimental Patch**: Australia/New Zealand version Restores the removed items and their stamina boost.",
+        "---",
+        "**Use either the XML or the payload, not both.**",
+        "Send `vi-patch.elf` with your payload loader.",
+        "Start the game.",
+        "60 FPS and Weather fix on by default.",
+        "The payload closes when it's done. Send it again every time you start the game.",
+        "> [!TIP]"
+      ]
+    },
+    {
+      "version": "1.4",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.4/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.4/vi-patch.elf",
+      "hash": "b85d86a9fff94b2b339a83a47a929c456f21b32a529fa69f66b37c6150f979c3",
+      "fileSize": 152736,
+      "releaseDate": "2026-11-27",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**1080p**: renders the game at 1080p instead of 1440p. Works on its own (30 FPS) or together with 60 FPS.",
+        "**No lens flare**: removes the lens flares effect.",
+        "**Close game fix**: fixes the hang and the `CE-108255-1` error when you close the game. Made by [Eizovoid](https://github.com/Eizovoid/gta-vi-ps5-patches).",
+        "---",
+        "Send `vi-patch.elf` with your payload loader.",
+        "Start the game.",
+        "60 FPS and Weather fix on by default.",
+        "The payload closes when it's done. Send it again every time you start the game.",
+        "> [!TIP]",
+        "> **Choose your patches** in `/data/vi-patch/vipatch.txt` (made on the first run). Set a patch to `1` for on or `0` for off, then send the payload again before you start the game."
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.3.1/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.3.1/vi-patch.elf",
+      "hash": "f7542e782de8afdc36ec9ec074e60dc08540087e0ee44cebacea8a55ddb216dd",
+      "fileSize": 152576,
+      "releaseDate": "2026-11-27",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "<details open>",
+        "<summary><strong>&nbsp; On by default</strong></summary>",
+        "<br>",
+        "**60 FPS**.",
+        "**Weather fix**: on version 01.002.001 the weather gets stuck on sunny days (a game bug). This brings back rain, storms, fog and the seasons.",
+        "</details>",
+        "---",
+        "Send `vi-patch.elf` with your payload loader.",
+        "Start the game.",
+        "The payload closes when it's done. Send it again every time you start the game."
+      ]
+    }
+  ],
+  "supportedFirmwares": []
+}

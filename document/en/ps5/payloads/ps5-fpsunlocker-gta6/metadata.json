@@ -1,0 +1,231 @@
+{
+  "license": {
+    "type": "GPL-3.0",
+    "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/blob/main/LICENSE"
+  },
+  "id": "ps5-fpsunlocker-gta6",
+  "displayTitle": "GTA VI FPS Unlocker",
+  "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
+  "authors": [
+    "HSgod"
+  ],
+  "projectUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6",
+  "sourceRepo": "HSgod/ps5-fpsunlocker-gta6",
+  "toPort": 9021,
+  "versions": [
+    {
+      "version": "1.30",
+      "fileName": "GTAVI.UnlockFPS_v1.30.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.30/GTAVI.UnlockFPS_v1.30.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.30/GTAVI.UnlockFPS_v1.30.elf",
+      "hash": "bd29e3fda4bad8d009454e6490350ad32db6410a3f77d6514d9e242d6df10dd0",
+      "fileSize": 189080,
+      "releaseDate": "2026-12-01",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "This release introduces **experimental Frame Generation** directly on PS5, allowing you to double your base framerate (**30 \u2192 60 FPS** or **40 \u2192 80 FPS**) on 60 Hz and 120 Hz displays.",
+        "**Zero additional input lag:** Traditional Frame Generation (like Lossless Scaling) has to hold back a real frame so it can blend between two frames, which adds noticeable input delay. This implementation predicts the in-between frame forward, so real frames are displayed immediately \u2014 keeping controller responsiveness identical to native FPS.",
+        "**100% native on PS5:** Everything runs directly on the PS5 GPU. You don't need a PC, capture card, or any external streaming app.",
+        "**Uses real game motion data:** Instead of guessing pixels from the final image, it reads the game's own motion data. That means cleaner motion, far less \"wobbly/jelly\" distortion, and protected static HUD areas (minimap and top bar).",
+        "**Brings 30 FPS into PS5 VRR range:** Running `30 \u2192 60 FPS` outputs real 60 frames per second to the display, putting the game inside the PS5's 48\u2013120 Hz VRR window.",
+        "**For 120 Hz displays (40 \u2192 80 FPS):** `fps=40`, `res_pct=50` (or `55`), `hz=auto`, `mb=0`, `fg_probe=1`",
+        "**For 60 Hz / 120 Hz displays (30 \u2192 60 FPS):** `fps=30`, `res_pct=60`, `hz=auto`, `mb=0`, `fg_probe=1`",
+        "*(Turning Motion Blur off with `mb=0` is strongly recommended for the cleanest image.)*",
+        "Frame Generation is still **experimental**:",
+        "Occasional distortion or slight ghosting can still happen during fast camera movement, especially on semi-transparent pop-up prompts in the middle of the screen (e.g., car interaction prompts)."
+      ]
+    },
+    {
+      "version": "1.21",
+      "fileName": "GTAVI.UnlockFPS_v1.21.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.21/GTAVI.UnlockFPS_v1.21.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.21/GTAVI.UnlockFPS_v1.21.elf",
+      "hash": "e3ef72d0d9981a6220c27b396803fa93d82827295574e82bc3431cffebd6d748",
+      "fileSize": 156064,
+      "releaseDate": "2026-11-30",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Built-in 120 Hz across all PS5 firmwares:** Fixed two startup issues that prevented `refresh_hz=auto` / `120` from activating on base PS5 (Fat/Slim) units and `PPSA38500` builds (`libSceVideoOut symbols not ready` and `.text` cave conflicts). Built-in 120 Hz negotiation now works reliably across **PS5 Fat, Slim, and PS5 Pro** on all supported Title IDs (`PPSA01547`, `PPSA29660`, `PPSA38500`) when connected to a 120 Hz display (and safely falls back to 60 Hz on 60 Hz TVs).",
+        "> **Note:** Make sure **120 Hz Output \u2192 Automatic** is enabled in PS5 Settings, remove any old `ps-patch-system` 120 Hz patch, and load the payload **before** starting GTAVI."
+      ]
+    },
+    {
+      "version": "1.20",
+      "fileName": "GTAVI.UnlockFPS_v1.20.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.20/GTAVI.UnlockFPS_v1.20.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.20/GTAVI.UnlockFPS_v1.20.elf",
+      "hash": "62458e07ec2dc84de3fd5aaa96cfa749a0d281f5bdcc1fd60e492db8cbfe88b6",
+      "fileSize": 156064,
+      "releaseDate": "2026-11-30",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "FPS Unlocker is now better than ever.",
+        "**Built-in HDMI 120 Hz Output Support (Rewritten):**",
+        "120 Hz output negotiation (`sceVideoOutIsOutputSupported` / `sceVideoOutConfigureOutput` mode `15`) is now integrated directly into the payload via a lightweight `sceVideoOutOpen` GOT hook \u2014 **`ps-patch-system` is no longer required**.",
+        "Rewritten to target the known `sceVideoOutOpen` GOT slot (`0xa3eaa00`) directly (falling back to scanning only if needed) with read-only RELRO symbol storage (`0xa3eda00`), making it significantly faster than the original method with minimal boot-time freeze.",
+        "Credits to [illusionyy/ps-patch-system](https://github.com/illusionyy/ps-patch-system) for the original 120 Hz output negotiation method.",
+        "**Automatic Refresh Rate Detection (`refresh_hz=auto`, new default):**",
+        "Automatically enables HDMI 120 Hz and applies the 120 Hz `sceVideoOutSetFlipRate` dividers (`0x3c` \u2192 `0x78`, `0x3d` \u2192 `0x79`) only after confirming 120 Hz succeeded, and safely falls back to 60 Hz on 60 Hz displays (preventing the 30 FPS lock when switching between 120 Hz and 60 Hz screens).",
+        "`refresh_hz=120` remains supported with the same safe 60 Hz fallback; `refresh_hz=60` keeps stock 60 Hz behavior with no `sceVideoOutOpen` hook.",
+        "**Fixed `motion_blur=0` live global update:** Moved the live `MotionBlur` write before the early return in `update_live_globals()` so it still applies when the target FPS is already active.",
+        "**Smarter Boot Polling & Session Handling:**"
+      ]
+    },
+    {
+      "version": "1.18",
+      "fileName": "GTAVI.UnlockFPS_v1.18.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.18/GTAVI.UnlockFPS_v1.18.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.18/GTAVI.UnlockFPS_v1.18.elf",
+      "hash": "40f4d7ca51a641efaab82b9b16df72c4c1aef6e8e8e106cdbb982eb36fb5a95f",
+      "fileSize": 155848,
+      "releaseDate": "2026-11-28",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Fixed RGB edge reflection artefacts on certain `res_pct` values** (fixes #25):",
+        "`compute_resolution()` now aligns internal width and height to **multiples of 4** instead of 2 so both full-res and half-res (`w/2`, `h/2`) reflection buffers are always even (e.g., `output_res=1440` + `res_pct=67` now resolves to `1728\u00d7972` instead of `1714\u00d7964`, and `4K` + `res_pct=67` resolves to exact `2560\u00d71440`).",
+        "Expanded `src/test_resolution.c` with an exhaustive check verifying `mod 4 == 0` across every `res_pct` (`25`\u2013`100`) on `4K`, `1440p`, and `1080p`.",
+        "**`low_shadows=3` (Experimental):**",
+        "Disables dynamic & LOD ray-traced shadows (`RtDynamicShadows` `0x41bc678` + `RtLODLightShadows` `0x2f2e07d`) on top of `low_shadows=2` (`1280` shadow map + fast soft shadows) for extra GPU headroom while keeping ocean water and GI intact.",
+        "**Code Cleanup (`src/gtavi-unlockfps.c`):**",
+        "Deduplicated optional patch application (`apply_optional_site()`) and shared main-pool verification/writes (`verify_main_pool()` / `write_main_pool()`), and updated the file header documentation.",
+        "Added **`120 Hz, 40 FPS & VRR Note`** and an **`Approximate FPS Benchmarks`** table (PS5 Fat/Slim & PS5 Pro) to `SETTINGS.md`, and updated `SETUP.md` and `README.md` for `v1.18`.",
+        "> **Maintenance Note:** Future updates will be released when bug fixes are needed or when Rockstar releases new *Grand Theft Auto VI* title updates. Happy gaming!"
+      ]
+    },
+    {
+      "version": "1.17",
+      "fileName": "GTAVI.UnlockFPS_v1.17.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.17/GTAVI.UnlockFPS_v1.17.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.17/GTAVI.UnlockFPS_v1.17.elf",
+      "hash": "068b9da9c8e1dbc078a92d960077f74d0018e4997d6c1377ec41d0079867c542",
+      "fileSize": 155640,
+      "releaseDate": "2026-11-28",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "Huge thanks to @OverkillLabs3 for mapping all 108 `fwGraphicsSettings` / `fwAdvancedGraphicsSettings` offsets and runtime globals in Issue #20 \u2014 this release builds directly on that research!",
+        "**Dynamic `base_highres=1` Sizing (Base PS5):**",
+        "`res_pct <= 75`: keeps the verified `+168 MB` transient (`896 MB`) and `+256 MB` heap 2 (`2974 MB`) bump confirmed on Base PS5 FW 11.20 (`output_res=1440` + `res_pct=75`).",
+        "`res_pct > 75`: automatically scales up to `1024 MB` transient (`0x4000`, fits stock page array without relocation) and `+512 MB` heap 2 (`3230 MB`) to give `80\u2013100%` headroom at `output_res=1440` / `1080`.",
+        "**Complete `pro_rt_half=1` (PS5 Pro):**",
+        "Now lowers `GlobalIlluminationQuality` to Tier 0 across all 4 readers (`0x6326444`, `0x62fee1f`, `0x630e948`, `0x2998c33`).",
+        "**Properly Split `low_reflections` & `low_volumetric`:**",
+        "`low_reflections=1` (`0x3f73f11`) lowers environment reflection map resolution (`256` -> `128`).",
+        "`low_volumetric=1` (`0x3f741b9` + `0x3f741c5`) lowers true volumetric clouds & fog quality (`VolumetricsRaymarchQuality` + `VolumetricsLightingQuality` -> Tier 0).",
+        "**2-Level `low_shadows` (`0` / `1` / `2`):**"
+      ]
+    },
+    {
+      "version": "1.16",
+      "fileName": "GTAVI.UnlockFPS_v1.16.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.16/GTAVI.UnlockFPS_v1.16.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.16/GTAVI.UnlockFPS_v1.16.elf",
+      "hash": "6d294fa504b0526d720d8f3a53804eca5f8f813deae01a9de5588dfe228c03b1",
+      "fileSize": 155048,
+      "releaseDate": "2026-11-27",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**PS5 Pro High-Res (`pro_highres=1`) & Even Render Dimensions** (via PR #16 by @OverkillLabs3):",
+        "Always rounds internal width and height to even numbers (`compute_resolution()`), eliminating green speckles in half-res RT reflections.",
+        "`pro_highres=1` expands PS5 Pro's transient render heap and heap 2 (+512 MB) before init, allowing `res_pct` above stock (tested up to 90% and native 4K with full RT).",
+        "**Close-Game `CE-108255-1` Fix (`close_fix=1`, enabled by default):**",
+        "Clean 7-byte bypass of the synchronous `SAVEDATAA00` / `SPACECHECK00.dat` probe (`0x65742c0`), avoiding unnecessary `SceSaveData` calls while keeping the save state machine intact.",
+        "**Early Boot `SIGSTOP`/`SIGCONT` Freeze:**",
+        "Extended early process freeze to all boot-time options (`output_res`, `pro_rt_half`, `pro_taa2u`, `low_shadows`, `low_volumetric`, `base_highres`) so patches land reliably before swapchain and heap initialization.",
+        "**CI Unit Tests:**",
+        "Automatically compiles and runs `src/test_resolution.c` in GitHub Actions on every build.",
+        "`pro_taa2u=1` *(PS5 Pro)* \u2014 switches PS5 Pro from **PSSR** to **TAA2U** upscaling for extra GPU headroom or less foliage shimmer."
+      ]
+    },
+    {
+      "version": "1.15",
+      "fileName": "GTAVI.UnlockFPS_v1.15.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.15/GTAVI.UnlockFPS_v1.15.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.15/GTAVI.UnlockFPS_v1.15.elf",
+      "hash": "09258095452838e6e38e2e5301dc534eb215f48e1288e1a980b555d1e82eb48b",
+      "fileSize": 154152,
+      "releaseDate": "2026-11-27",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**120 Hz Flip-Rate Support (`refresh_hz=120`):** Patches GTAVI's hardcoded 60 Hz constants in `sceVideoOutSetFlipRate` to `120 Hz`. When forcing **120 Hz output** in PS Patch System (it is mandatory for now for 40fps mode), `fps=40` locks cleanly at **40 FPS** (`120 / 3`), along with 30 / 60 / 120 FPS. Default: `60` (stock).",
+        "**Experimental Output Buffer Resolution (`output_res`):** Optionally overrides the swapchain output resolution (`0` = stock 4K [default], `1440` = native `2560\u00d71440`, `1080` = native `1920\u00d71080`) for 1440p/1080p displays or extra GPU headroom on base PS5.",
+        "**Experimental PS5 Pro Half-Res RT Reflections (`pro_rt_half=1`):** Lowers PS5 Pro's RT Reflections from full-res (Tier 3) to half-res (matching base PS5) for extra FPS and RT pool headroom while keeping **PSSR** and intact ocean water. Default: `0` (stock).",
+        "**Removed `rt_reflections=0`:** Removed the RT Reflections off-switch as it caused ocean/water visual glitches (existing lines in `fps.txt` are safely ignored).",
+        "**PS5 Payload Manager Support (`repo.json`):** Added a custom repository source so you can download and update directly inside **PS5 Payload Manager**.",
+        "Cleaned up `README.md` for readability.",
+        "Added `SETTINGS.md` with example settings for PS5 Fat/Slim and Pro.",
+        "> **Note:** All new options are opt-in and disabled by default (`refresh_hz=60`, `output_res=0`, `pro_rt_half=0`), so default behavior is unchanged from v1.14. Feedback from testing the new experimental options in **Issues** is very welcome!"
+      ]
+    },
+    {
+      "version": "1.14",
+      "fileName": "GTAVI.UnlockFPS_v1.14.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.14/GTAVI.UnlockFPS_v1.14.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.14/GTAVI.UnlockFPS_v1.14.elf",
+      "hash": "9d7b726369407cd1ca1030dfc4bd705d01f27ebf0bf564a7d100c1599db14904",
+      "fileSize": 153616,
+      "releaseDate": "2026-11-26",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "> **PS5 Pro Update:** This update adds **PSSR** resolution scaling for **PS5 Pro**. PS5 Fat/Slim users can stay on **v1.13** (nothing changes for base PS5).",
+        "**Added PS5 Pro PSSR `res_pct` scaling (`0x62e6bc5`):** patches `PSSR::GetRenderDimensions()` so `res_pct` in `/data/gtavi-unlockfps/fps.txt` now scales internal render resolution on **PS5 Pro** while keeping native **PSSR** upscaling (instead of falling back to `TAA2U`). Set `res_pct=0` to keep stock PSSR behavior.",
+        "Confirmed working on PS5 Pro (down to `res_pct=25`; `50`\u2013`60` recommended for the best balance of sharpness and FPS)."
+      ]
+    },
+    {
+      "version": "1.13",
+      "fileName": "GTAVI.UnlockFPS_v1.13.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.13/GTAVI.UnlockFPS_v1.13.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.13/GTAVI.UnlockFPS_v1.13.elf",
+      "hash": "fd62a56fb170b071a97f93f1c39023b53647d791e5b14769ef674b98d217afe4",
+      "fileSize": 153536,
+      "releaseDate": "2026-11-26",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Optional background daemon mode (`daemon=1` in `fps.txt`):** stays running in the background after jailbreak with no 10-minute timeout, automatically reloads `fps.txt` and re-patches GTAVI across game restarts (`daemon=0` remains the default one-shot mode).",
+        "**Relaxed `res_pct` range to `25..100`:** `50` (`1920\u00d71080`) remains the default; intermediate values between 1080p and 1440p are supported (e.g. `55` = `2112\u00d71188`, `60` = `2304\u00d71296`, `67` = stock `2560\u00d71440`), and `25..49` (e.g. `33` \u2248 `720p`) is available as an optional experimental range.",
+        "Documented out-of-range config behavior (logs a warning and falls back to defaults) in README."
+      ]
+    },
+    {
+      "version": "1.12",
+      "fileName": "GTAVI.UnlockFPS_v1.12.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/1.12/GTAVI.UnlockFPS_v1.12.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.12/GTAVI.UnlockFPS_v1.12.elf",
+      "hash": "6d3739182e4bb2a87d3c3d13a52475e4be803fcaf58cd91bf969dbe1a31b5b5a",
+      "fileSize": 137144,
+      "releaseDate": "2026-11-26",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "**Fixed ocean/water visual glitches** (dark blocky artifacts on water surfaces) by keeping RT Reflections **ON by default** (`rt_reflections=1`).",
+        "`rt_reflections=0` remains available in `/data/gtavi-unlockfps/fps.txt` as an optional experimental setting (+3-4 FPS, may cause water glitches).",
+        "Switched GitHub Releases to versioned tags (`v1.12`, etc.) so previous builds are preserved.",
+        "> **Note for v1.11 users:** If you previously ran v1.11, update `rt_reflections=1` in `/data/gtavi-unlockfps/fps.txt` (or delete `fps.txt` to regenerate defaults)."
+      ]
+    },
+    {
+      "version": "latest",
+      "fileName": "GTAVI.UnlockFPS_v1.11.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/latest/GTAVI.UnlockFPS_v1.11.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/latest/GTAVI.UnlockFPS_v1.11.elf",
+      "hash": "0e6bd0e3bb2066350b4b9339f4516ea1018ec68e72740305a94a4d9b9314c454",
+      "fileSize": 137144,
+      "releaseDate": "2026-11-26",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "Automated PS5 payload build from commit d9175ac."
+      ]
+    }
+  ],
+  "supportedFirmwares": []
+}

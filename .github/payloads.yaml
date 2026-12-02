@@ -116,6 +116,41 @@ payloads:
       type: "GPL-3.0"
       url: "https://github.com/notmaj0r/CheatRunner/blob/main/LICENSE"
 
+  # --- GTA VI FPS Unlocker: Frame-rate and resolution controls ---
+  - id: ps5-fpsunlocker-gta6
+    displayTitle: GTA VI FPS Unlocker
+    description: GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.
+    authors:
+      - HSgod
+    projectUrl: https://github.com/HSgod/ps5-fpsunlocker-gta6
+    sourceType: github-release
+    sourceRepo: HSgod/ps5-fpsunlocker-gta6
+    sourcePattern: GTAVI.UnlockFPS_v*.elf
+    includePrereleases: false
+    toPort: 9021
+    supportedFirmwares: []
+    license:
+      type: GPL-3.0
+      url: https://github.com/HSgod/ps5-fpsunlocker-gta6/blob/main/LICENSE
+
+  # --- VI-Patch: Standalone GTA VI patch payload (not the XML distribution) ---
+  - id: vi-patch
+    displayTitle: VI-Patch
+    description: GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.
+    authors:
+      - ZiZc3
+    projectUrl: https://github.com/ZiZc3/VI-Patch
+    sourceType: github-release
+    sourceRepo: ZiZc3/VI-Patch
+    sourcePattern: vi-patch.elf
+    sourceExcludePatterns: ["*.zip", "*.xml"]
+    includePrereleases: false
+    toPort: 9021
+    supportedFirmwares: []
+    license:
+      type: Unknown
+      url: ""
+
   # --- HearBridge: Bluetooth A2DP audio bridge (SBC headsets) ---
   # Stable unified builds; exclude older firmware-specific and MediaTek test assets.
   - id: hearbridge

@@ -46,7 +46,7 @@ Existing users may see “Site is obsolete” once while the old automatic cache
 
 20+ payloads ready to go:
 
-etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz, byepervisor, backpork, kstuff, kstuff-toggle, libhijacker, ps5-versions, rp-get-pin, ShadowMountPlus, VoidShell, Sonic Loader, and more.
+etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz, byepervisor, backpork, kstuff, kstuff-toggle, libhijacker, ps5-versions, rp-get-pin, ShadowMountPlus, GTA VI FPS Unlocker, VI-Patch, VoidShell, Sonic Loader, and more.
 
 ## How to Use
 
