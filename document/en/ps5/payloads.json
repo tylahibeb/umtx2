@@ -30,12 +30,12 @@
     },
     {
       "name": "GTA VI FPS Unlocker",
-      "filename": "GTAVI.UnlockFPS_v1.30.elf",
-      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.30/GTAVI.UnlockFPS_v1.30.elf",
+      "filename": "GTAVI.UnlockFPS_v1.32.elf",
+      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v1.32/GTAVI.UnlockFPS_v1.32.elf",
       "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
-      "version": "1.30",
+      "version": "1.32",
       "category": "Game",
-      "checksum": "bd29e3fda4bad8d009454e6490350ad32db6410a3f77d6514d9e242d6df10dd0"
+      "checksum": "4bd91739f26f1ac02bd8ca89ff2daccf1131e7b15ef500e7b3c8a62bde320992"
     },
     {
       "name": "VI-Patch",
