@@ -25,6 +25,8 @@
 #   license:           {type: SPDX-ID, url: license-url} - auto-detected if empty
 #   manualVersions:    Required for 'direct' sourceType - list of version entries
 #                       isPreRelease marks test builds; a dateless local build can use isDefault.
+#   catalogVersions:   Optional extra versions to publish as named Payload Manager entries.
+#                      The default remains included; the host keeps one payload/version picker.
 #
 # Adding a new payload via PR:
 #   1. Add your entry below following the appropriate pattern (A, B, or C)
@@ -43,7 +45,7 @@ payloads:
   # --- User-supplied kstuff FPKG test builds ---
   - id: kstuff-fpkg-test
     displayTitle: kstuff Lite FPKG (experimental)
-    description: Experimental kstuff Lite FPKG builds. Test8 REST and REST Fast are unverified on hardware. Test6 was reported working on FW 4.xx.
+    description: Experimental kstuff Lite FPKG builds. 1.15 test3 and test6-stable are expected on FW 4.xx but unverified; stable is a filename label. 1.13 test6 was reported working on FW 4.xx; test8 variants remain unverified.
     authors: []
     projectUrl: ""
     sourceType: direct
@@ -51,10 +53,21 @@ payloads:
     sourcePattern: kstuff*fpkg*.elf
     toPort: 9021
     supportedFirmwares: ["4."]
+    catalogVersions: ["1.15-dr-test3", "1.15-dr-test6-stable"]
     license:
       type: Unknown
       url: ""
     manualVersions:
+      - version: "1.15-dr-test3"
+        fileName: kstuff-1.15-dr-test3.elf
+        url: ""
+        isPreRelease: true
+        releaseDate: ""
+      - version: "1.15-dr-test6-stable"
+        fileName: kstuff-1.15-dr-test6-stable.elf
+        url: ""
+        isPreRelease: true
+        releaseDate: ""
       - version: "1.13-dr-test8-rest"
         fileName: kstuff1.13-fpkg-dr-test8-rest.elf
         url: ""
@@ -203,6 +216,44 @@ payloads:
       type: ""
       url: ""
 
+  # --- kstuff-ng: Separate upstream implementation (release text labels 1.02 Beta) ---
+  - id: kstuff-ng
+    displayTitle: kstuff-ng (Beta)
+    description: Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.
+    authors:
+      - EchoStretch
+      - sleirsgoevy
+      - drakmor
+      - ArkSama
+      - AsakuraFuuko
+      - zecoxao
+      - flatz
+      - idlesauce
+      - buzzer-re
+      - Al-Azif
+    projectUrl: https://github.com/EchoStretch/kstuff-ng
+    sourceType: github-release
+    sourceRepo: EchoStretch/kstuff-ng
+    sourcePattern: kstuff.elf
+    sourceExcludePatterns: ["*.sha256", "*.zip"]
+    includePrereleases: false
+    maxVersions: 1
+    toPort: 9021
+    supportedFirmwares: [
+      "1.00", "1.01", "1.02", "1.05", "1.10", "1.11", "1.12", "1.13",
+      "1.14", "2.00", "2.20", "2.25", "2.26", "2.30", "2.50", "2.70",
+      "3.00", "3.10", "3.20", "3.21", "4.00", "4.02", "4.03", "4.50",
+      "4.51", "5.00", "5.02", "5.10", "5.50", "6.00", "6.02", "6.50",
+      "7.00", "7.01", "7.20", "7.40", "7.60", "7.61", "8.00", "8.20",
+      "8.40", "8.60", "9.00", "9.05", "9.20", "9.40", "9.60", "10.00",
+      "10.01", "10.20", "10.40", "10.60", "11.00", "11.20", "11.40", "11.60",
+      "12.00", "12.02", "12.20", "12.40", "12.60", "12.70", "13.00", "13.20",
+      "13.40", "13.42", "13.60"
+    ]
+    license:
+      type: GPL-3.0
+      url: https://github.com/EchoStretch/kstuff-ng/blob/v1.02/LICENSE
+
   # --- etaHEN: AIO HEN (converted from direct to github-release) ---
   # Repo has 18+ releases with consistent etaHEN-{VERSION}.bin naming
   - id: etahen
@@ -272,6 +323,34 @@ payloads:
     license:
       type: ""
       url: ""
+
+  # --- WebKit Autoloader: Persistent homescreen/offline app installer ---
+  # Keep only the current release: older installers have narrower firmware support.
+  - id: webkit-autoloader
+    displayTitle: WebKit Autoloader Installer
+    description: Installs or updates the WebKit Autoloader homescreen app and its offline page. Run after jailbreak, then reboot once. Its autoload setup is separate from UMTX2 Quick Launch.
+    authors:
+      - itsPLK
+    projectUrl: https://github.com/itsPLK/ps5-webkit-autoloader
+    sourceType: github-release
+    sourceRepo: itsPLK/ps5-webkit-autoloader
+    sourcePattern: webkit-autoloader-installer_v*.elf
+    sourceExcludePatterns: ["webkit-autoloader-host*", "*uninstall*", "*remover*", "*.zip"]
+    includePrereleases: false
+    maxVersions: 1
+    toPort: 9021
+    supportedFirmwares: [
+      "3.00", "3.10", "3.20", "3.21", "4.00", "4.02", "4.03", "4.50",
+      "4.51", "5.00", "5.02", "5.10", "5.50", "6.00", "6.02", "6.50",
+      "7.00", "7.01", "7.01.01", "7.20", "7.40", "7.60", "7.61", "8.00", "8.20",
+      "8.40", "8.60", "9.00", "9.05", "9.20", "9.40", "9.60", "10.00",
+      "10.01", "10.20", "10.40", "10.60", "11.00", "11.20", "11.40", "11.60",
+      "12.00", "12.02", "12.20", "12.40", "12.60", "12.70", "13.00", "13.20",
+      "13.40", "13.42", "13.60"
+    ]
+    license:
+      type: GPL-3.0
+      url: https://github.com/itsPLK/ps5-webkit-autoloader/blob/v0.8.4/LICENSE
 
   # ===========================================================================
   # Pattern A2: gitea-release (Gitea API - For Non-GitHub Repos)

@@ -1370,7 +1370,7 @@ def build_catalog_item(
     default_version: Dict,
     gh_pages_base: str,
 ) -> Optional[Dict]:
-    """Build a single catalog entry from a payload config + its default version.
+    """Build a single catalog entry from a payload config and version.
 
     Returns None if the entry would have an empty filename or url. The caller
     is expected to skip such entries so pldmgr's parser never sees them.
@@ -1432,8 +1432,11 @@ def generate_custom_catalog(
     Filtering (see `include_payload_in_catalog`): skips custom sourceType and
     payloads with `willHideEveryTime: true`. For each remaining payload it
     picks the `isDefault` version (or the first version if no default was
-    marked) and builds a single catalog entry. The `url` field falls back to
-    GH Pages if the upstream `downloadUrl` is empty.
+    marked) and builds the usual catalog entry. Optional `catalogVersions`
+    lists additional version strings to expose as separately named entries
+    without changing the host default. Explicit selections must exist and
+    produce usable entries. The `url` field falls back to GH Pages if the
+    upstream `downloadUrl` is empty.
 
     Honors the spec rule that the top-level `name` field appears before
     `payloads` in the file — Python 3.7+ dicts preserve insertion order and
@@ -1450,6 +1453,14 @@ def generate_custom_catalog(
     skipped_filtered = 0
 
     for payload in payloads_config:
+        catalog_versions = payload.get('catalogVersions', [])
+        if (not isinstance(catalog_versions, list)
+                or any(not isinstance(version, str) or not version
+                       or version != version.strip() for version in catalog_versions)):
+            raise ValueError(f"catalogVersions must be a list of non-empty version strings for {payload['id']}")
+        if len(set(catalog_versions)) != len(catalog_versions):
+            raise ValueError(f"catalogVersions contains duplicate versions for {payload['id']}")
+
         if not include_payload_in_catalog(payload):
             skipped_filtered += 1
             continue
@@ -1460,6 +1471,10 @@ def generate_custom_catalog(
         versions = payload.get('versions') or []
         if not versions:
             versions = load_metadata(payload['id']).get('versions', [])
+        versions_by_name = {version.get('version'): version for version in versions}
+        missing_versions = [version for version in catalog_versions if version not in versions_by_name]
+        if missing_versions:
+            raise ValueError(f"Missing catalogVersions for {payload['id']}: {', '.join(missing_versions)}")
         if not versions:
             skipped_no_version += 1
             continue
@@ -1472,9 +1487,20 @@ def generate_custom_catalog(
 
         item = build_catalog_item(payload, default_version, gh_pages_base)
         if item is None:
+            if default_version.get('version') in catalog_versions:
+                raise ValueError(f"Cannot build catalog entry for {payload['id']} version {default_version['version']}: missing filename or URL")
             skipped_no_url += 1
-            continue
-        items.append(item)
+        else:
+            items.append(item)
+
+        for version_name in catalog_versions:
+            if version_name == default_version.get('version'):
+                continue
+            item = build_catalog_item(payload, versions_by_name[version_name], gh_pages_base)
+            if item is None:
+                raise ValueError(f"Cannot build catalog entry for {payload['id']} version {version_name}: missing filename or URL")
+            item['name'] += f" — {version_name}"
+            items.append(item)
 
     catalog = {
         "name": CUSTOM_CATALOG_NAME,

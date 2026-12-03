@@ -1,6 +1,6 @@
 # Payload firmware compatibility audit
 
-Original audit reviewed 2026-10-19. Covers the **43 retained payload entries** (the 41 previously documented entries plus GTA VI FPS Unlocker and VI-Patch, reviewed 2026-12-01), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
+Original audit reviewed 2026-10-19. Covers the **45 retained payload entries** (the 43 previously documented entries plus WebKit Autoloader Installer and kstuff-ng, reviewed 2026-12-03), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
 
 The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/offsets/`, from 1.00 through 5.50. A payload supporting newer firmware does not extend the host exploit. A firmware rule also cannot certify dependency patches, console model, peripherals, game versions or individual payload features.
 
@@ -19,7 +19,9 @@ The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/
 | Payload ID | Audited default | Maintained policy | Evidence and limits |
 | --- | --- | --- | --- |
 | `kstuff-lite` | 1.2-dr-test2 | 46 exact points (3.00–12.70) | [Source](https://raw.githubusercontent.com/drakmor/kstuff-lite/1.2-dr-test2/prosper0gdb/offsets.c). Source has an explicit 3.00–12.70 offset table. Replaced broad major prefixes with those exact points; 1.xx/2.xx remain excluded. |
-| `kstuff-fpkg-test` | 1.13-dr-test8-rest | `4.` (test6 user report) | A user reported that test6 worked on 4.xx. Firmware compatibility for both test8 variants is unverified. [Local metadata](../document/en/ps5/payloads/kstuff-fpkg-test/metadata.json). |
+| `kstuff-fpkg-test` | 1.13-dr-test8-rest | `4.` (1.13 test6 user report; 1.15 expected target) | A user reported that 1.13 test6 worked on 4.xx. Both test8 variants and the added 1.15 test3/test6 builds remain unverified on hardware. The 1.15 builds target 4.xx by user expectation, not a test result. [Local metadata](../document/en/ps5/payloads/kstuff-fpkg-test/metadata.json). |
+| `webkit-autoloader` | 0.8.4 | 52 maintained points (3.00–13.60) | [README](https://github.com/itsPLK/ps5-webkit-autoloader/blob/v0.8.4/README.md), [runtime gate](https://github.com/itsPLK/ps5-webkit-remote-loader/blob/d5eb3f3743057dddf51665296d11b4fd17b4e903/src/wobkot_adapter.js#L28). Known firmware points within upstream's numeric 3.00–13.60 runtime range; not an upstream enumerated allowlist. Uses the PS5 installer ELF, not the PC host tools. Requires an already jailbroken console and ELF loader. Installs a homescreen app and cached page; reboot once afterward. This does not extend UMTX2's own exploit range. Hardware behavior is unverified. |
+| `kstuff-ng` | 1.02 | 67 exact points (1.00–13.60) | [Release](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.02), [source table](https://github.com/EchoStretch/kstuff-ng/blob/v1.02/src/core/offsets.c). Exact source cases bounded by the release's stated 1.00–13.60 support. Upstream calls 1.02 Beta despite GitHub's non-prerelease flag. Load as an alternative to other kstuff variants; source detects an already loaded kstuff. Hardware behavior is unverified. |
 | `shadowmountplus` | 1.7-beta5fix1 | No extra filter | [Source](https://raw.githubusercontent.com/drakmor/ShadowMountPlus/1.7-beta5fix1/README.md). Removed the 3/4/5-only cap: the pinned README explicitly includes 2.00. Requires Kstuff-lite v1.07+; the default beta release warns against using etaHEN. This is conditional support, not a standalone firmware guarantee. |
 | `etahen` | 2.5B | 52 exact points (1.00–10.60) | [Source](https://raw.githubusercontent.com/etaHEN/etaHEN/2.5B/Source%20Code/bootstrapper/source/main.cpp). Added the documented 1.xx/2.xx support. The pinned bootstrap uses its embedded Byepervisor below 3.00; embedded exploit and libhijacker source tables include the configured points through 10.60; release notes advertise kstuff/cheats only through 10.01. These tables differ from standalone Byepervisor 1.1. |
 | `nanodns` | 0.4 | No extra filter | [Source](https://github.com/drakmor/nanoDNS/blob/0.4/README.md). No firmware matrix. Generic SDK consumer; no justified firmware allowlist. |
@@ -84,17 +86,36 @@ The downloaded ELF is 41,997,992 bytes, SHA-256 `561a8e8015d9564d44e32b58a84e129
 
 ## Uploaded kstuff test builds
 
-`kstuff-fpkg-test` offers three user-supplied prereleases. Test8 REST is the default in the host, the Payload Manager catalog and the offline cache. Test8 REST Fast and test6 are selectable in the host’s payload settings.
+`kstuff-fpkg-test` offers five user-supplied prereleases under one host entry. The existing 1.13 test8 REST remains its default in the host, the Payload Manager catalog and the offline cache. All five versions are selectable in the host's payload settings. Quick Launch defaults are unchanged.
+
+The two 1.15 uploads also have separately named entries in the flat Payload Manager catalog through `catalogVersions`. Those entries point to their exact binaries and checksums; they do not change the grouped host entry or its default. Only maintained default versions are included in the host's offline cache, so selecting either 1.15 upload can require internet.
 
 | Uploaded file | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `kstuff1.13-fpkg-dr-test8-rest.elf` | 1,845,320 | `127332652374157b8ee0f5eb1128976f9055b88df5da89c0c54183e9c326fc7f` |
 | `kstuff1.13-fpkg-dr-test8-rest-fast.elf` | 1,845,320 | `221fa41c43597677c1153d5224174be9062105c0c9a3379e96cb45d278aa52fc` |
 | `kstuff-fpkg-1.13-dr-test6.elf` | 1,818,680 | `b1f60c1ec1685904d396da16710dc9d5676bf0880abf74c65459c886010b9443` |
+| `kstuff-1.15-dr-test3.elf` | 1,927,240 | `1139fcae59e6094de0fc2a78352af4fa70542d17d057e2935d154c530d4a790a` |
+| `kstuff-1.15-dr-test6-stable.elf` | 1,927,240 | `3e2d7b1b9eebc7fc8ee41f52c123037a26d37e9096a84188a9cc1a1fb51a2079` |
 
-The stored hashes match the uploads, and the ELF headers identify all three as little-endian x86-64 PIE executables. Their upstream source, authorship, license and release dates are unknown. The updater rehashes the local files and the catalog points to this host’s Pages mirror.
+The stored hashes match the uploads. The original three 1.13 ELF headers identify little-endian x86-64 PIE executables. The 1.15 files contain banners identifying `Kstuff Lite 1.15-dr-test3` and `Kstuff Lite 1.15-dr-test6`, with credits to Echostretch, Drakmor, ArkSama and Fuuko. These embedded credits do not verify authorship or source provenance. Upstream source, license and release dates remain unverified. The updater rehashes the local files and the catalog points to this host's Pages mirror.
 
-The payload-wide `4.` filter comes from the user’s report about test6 on 4.xx. Test6’s PPR diagnostics mention missing firmware 12+ support for those patches. Both test8 variants still lack hardware verification, including on 4.xx.
+The payload-wide `4.` filter comes from the user's report about 1.13 test6 on 4.xx. That build's PPR diagnostics mention missing firmware 12+ support for those patches. Both test8 variants and both 1.15 builds still lack hardware verification, including on 4.xx. The user expects the new builds to target 4.xx; this is not a successful test. The word `stable` in the uploaded filename does not establish stability, so both 1.15 builds remain marked as prereleases.
+
+## WebKit Autoloader and kstuff-ng release selection
+
+`webkit-autoloader` imports only `webkit-autoloader-installer_v*.elf` from [itsPLK/ps5-webkit-autoloader](https://github.com/itsPLK/ps5-webkit-autoloader/releases). The `.py` and `.exe` files are PC installer-host tools and are not console payloads. Version 0.8.4 is the initial imported release. Upstream documents a one-time installation on an already jailbroken PS5: the ELF caches the autoloader page, creates the homescreen app and exits. Reboot once, then launch the app. Keep this installer out of routine Quick Launch sequences. Its own app/cache and payload autoload settings are separate from UMTX2's optional offline cache and Quick Launch settings.
+
+`kstuff-ng` imports only `kstuff.elf` from [EchoStretch/kstuff-ng](https://github.com/EchoStretch/kstuff-ng/releases), initially version 1.02. The release calls it Beta even though GitHub sets `prerelease: false`; the host title retains that warning. The source detects an already loaded kstuff, so use one kstuff variant per session rather than stacking variants. The source contains 14.xx tables, but this entry stops at the release-declared 13.60 upper bound.
+
+Both GitHub entries retain one release (`maxVersions: 1`) and follow future matching releases that GitHub does not mark as prereleases (`includePrereleases: false`). They do not import every older release or remain permanently pinned to the initial version. The existing Quick Launch sequence and `kstuff-fpkg-test` default are unchanged. Both projects publish GPL-3.0 licenses; retain their upstream source and license links.
+
+The initial release assets publish these SHA-256 digests:
+
+| Upstream asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `webkit-autoloader-installer_v0.8.4.elf` | 1,885,440 | `6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6` |
+| `kstuff.elf` (kstuff-ng v1.02) | 2,020,776 | `8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c` |
 
 ## Maintaining the rules
 

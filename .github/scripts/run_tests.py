@@ -361,6 +361,17 @@ def test_appcache():
         raise AssertionError(result.stdout + result.stderr)
     print_success("Offline cache generation, opt-in routing and lifecycle regressions passed")
 
+
+def test_catalog_generation():
+    """Exercise default and explicitly selected Payload Manager versions."""
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("test_catalog.py"))],
+        capture_output=True, text=True
+    )
+    if result.returncode:
+        raise AssertionError(result.stdout + result.stderr)
+    print_success("Catalog defaults, extra versions and invalid configuration regressions passed")
+
 def test_global_functions():
     """Test that required global functions are exported."""
     print_info("Checking global function exports...")
@@ -492,6 +503,7 @@ def main():
         ("Payload Map", test_payload_map),
         ("Custom Catalog Exists", test_catalog_exists),
         ("Custom Catalog Structure", test_catalog_structure),
+        ("Custom Catalog Generation", test_catalog_generation),
         ("AppCache", test_appcache),
         ("Global Functions", test_global_functions),
         ("CSS Validity", test_css_validity),

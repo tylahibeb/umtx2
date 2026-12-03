@@ -5,10 +5,28 @@
       "name": "kstuff Lite FPKG (experimental)",
       "filename": "kstuff1.13-fpkg-dr-test8-rest.elf",
       "url": "https://tylahibeb.github.io/umtx2/payloads/kstuff-fpkg-test/1.13-dr-test8-rest/kstuff1.13-fpkg-dr-test8-rest.elf",
-      "description": "Experimental kstuff Lite FPKG builds. Test8 REST and REST Fast are unverified on hardware. Test6 was reported working on FW 4.xx.",
+      "description": "Experimental kstuff Lite FPKG builds. 1.15 test3 and test6-stable are expected on FW 4.xx but unverified; stable is a filename label. 1.13 test6 was reported working on FW 4.xx; test8 variants remain unverified.",
       "version": "1.13-dr-test8-rest",
       "category": "Hack",
       "checksum": "127332652374157b8ee0f5eb1128976f9055b88df5da89c0c54183e9c326fc7f"
+    },
+    {
+      "name": "kstuff Lite FPKG (experimental) — 1.15-dr-test3",
+      "filename": "kstuff-1.15-dr-test3.elf",
+      "url": "https://tylahibeb.github.io/umtx2/payloads/kstuff-fpkg-test/1.15-dr-test3/kstuff-1.15-dr-test3.elf",
+      "description": "Experimental kstuff Lite FPKG builds. 1.15 test3 and test6-stable are expected on FW 4.xx but unverified; stable is a filename label. 1.13 test6 was reported working on FW 4.xx; test8 variants remain unverified.",
+      "version": "1.15-dr-test3",
+      "category": "Hack",
+      "checksum": "1139fcae59e6094de0fc2a78352af4fa70542d17d057e2935d154c530d4a790a"
+    },
+    {
+      "name": "kstuff Lite FPKG (experimental) — 1.15-dr-test6-stable",
+      "filename": "kstuff-1.15-dr-test6-stable.elf",
+      "url": "https://tylahibeb.github.io/umtx2/payloads/kstuff-fpkg-test/1.15-dr-test6-stable/kstuff-1.15-dr-test6-stable.elf",
+      "description": "Experimental kstuff Lite FPKG builds. 1.15 test3 and test6-stable are expected on FW 4.xx but unverified; stable is a filename label. 1.13 test6 was reported working on FW 4.xx; test8 variants remain unverified.",
+      "version": "1.15-dr-test6-stable",
+      "category": "Hack",
+      "checksum": "3e2d7b1b9eebc7fc8ee41f52c123037a26d37e9096a84188a9cc1a1fb51a2079"
     },
     {
       "name": "ShadowMountPlus",
@@ -65,6 +83,15 @@
       "checksum": "2b699d411079a21dba7c39a02993fc0fb21e52f434103e884a0c892fafe56b75"
     },
     {
+      "name": "kstuff-ng (Beta)",
+      "filename": "kstuff.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf",
+      "description": "Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.",
+      "version": "1.02",
+      "category": "Hack",
+      "checksum": "8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c"
+    },
+    {
       "name": "etaHEN",
       "filename": "etaHEN-2.5B.bin",
       "url": "https://github.com/etaHEN/etaHEN/releases/download/2.5B/etaHEN-2.5B.bin",
@@ -90,6 +117,15 @@
       "version": "0.6.5",
       "category": "Tools",
       "checksum": "f1ae270dd4dfafba1a8f186f8437d0c0821fa4eaf9a91ddd25846a9da498102d"
+    },
+    {
+      "name": "WebKit Autoloader Installer",
+      "filename": "webkit-autoloader-installer_v0.8.4.elf",
+      "url": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.8.4/webkit-autoloader-installer_v0.8.4.elf",
+      "description": "Installs or updates the WebKit Autoloader homescreen app and its offline page. Run after jailbreak, then reboot once. Its autoload setup is separate from UMTX2 Quick Launch.",
+      "version": "0.8.4",
+      "category": "Hack",
+      "checksum": "6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6"
     },
     {
       "name": "Elf Arsenal",

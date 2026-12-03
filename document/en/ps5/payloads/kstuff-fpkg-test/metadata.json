@@ -1,7 +1,7 @@
 {
   "id": "kstuff-fpkg-test",
   "displayTitle": "kstuff Lite FPKG (experimental)",
-  "description": "Experimental kstuff Lite FPKG builds. Test8 REST and REST Fast are unverified on hardware. Test6 was reported working on FW 4.xx.",
+  "description": "Experimental kstuff Lite FPKG builds. 1.15 test3 and test6-stable are expected on FW 4.xx but unverified; stable is a filename label. 1.13 test6 was reported working on FW 4.xx; test8 variants remain unverified.",
   "authors": [],
   "projectUrl": "",
   "sourceRepo": "",
@@ -14,6 +14,30 @@
     "4."
   ],
   "versions": [
+    {
+      "version": "1.15-dr-test3",
+      "fileName": "kstuff-1.15-dr-test3.elf",
+      "filePath": "payloads/kstuff-fpkg-test/1.15-dr-test3/kstuff-1.15-dr-test3.elf",
+      "downloadUrl": "",
+      "hash": "1139fcae59e6094de0fc2a78352af4fa70542d17d057e2935d154c530d4a790a",
+      "fileSize": 1927240,
+      "releaseDate": "",
+      "isDefault": false,
+      "isPreRelease": true,
+      "changelog": []
+    },
+    {
+      "version": "1.15-dr-test6-stable",
+      "fileName": "kstuff-1.15-dr-test6-stable.elf",
+      "filePath": "payloads/kstuff-fpkg-test/1.15-dr-test6-stable/kstuff-1.15-dr-test6-stable.elf",
+      "downloadUrl": "",
+      "hash": "3e2d7b1b9eebc7fc8ee41f52c123037a26d37e9096a84188a9cc1a1fb51a2079",
+      "fileSize": 1927240,
+      "releaseDate": "",
+      "isDefault": false,
+      "isPreRelease": true,
+      "changelog": []
+    },
     {
       "version": "1.13-dr-test8-rest",
       "fileName": "kstuff1.13-fpkg-dr-test8-rest.elf",

@@ -34,7 +34,7 @@ Quick Launch can include payloads hidden from the menu. It checks the entire seq
 
 Offline caching is **off by default**. Open the gear icon, turn on **Save for offline use**, and stay online until the status says **Ready for offline use**. Bookmark the offline page that opens; use that bookmark to launch without internet. The regular site address remains an online entry.
 
-The download includes the site and default payload versions. Other selected versions may need internet. Turn the switch off while online to stop offline downloads and return to online mode. Already saved files are not erased by the switch.
+The download includes the site and maintained default payload versions only. Other selected versions, including the uploaded 1.15 kstuff test builds, may need internet. Turn the switch off while online to stop offline downloads and return to online mode. Already saved files are not erased by the switch.
 
 Existing users may see “Site is obsolete” once while the old automatic cache is retired. Reopen the site while online, then reload to get the new Settings control. [Caching behavior and cleanup instructions](docs/offline-caching.md).
 
@@ -46,7 +46,13 @@ Existing users may see “Site is obsolete” once while the old automatic cache
 
 20+ payloads ready to go:
 
-etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz, byepervisor, backpork, kstuff, kstuff-toggle, libhijacker, ps5-versions, rp-get-pin, ShadowMountPlus, GTA VI FPS Unlocker, VI-Patch, VoidShell, Sonic Loader, and more.
+etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz, byepervisor, backpork, kstuff, kstuff-ng, kstuff-toggle, libhijacker, ps5-versions, rp-get-pin, ShadowMountPlus, WebKit Autoloader Installer, GTA VI FPS Unlocker, VI-Patch, VoidShell, Sonic Loader, and more.
+
+- **WebKit Autoloader Installer** — Installs the upstream homescreen app and cached autoloader page on an already jailbroken PS5. Reboot once after installation. This is a setup tool; keep it out of routine Quick Launch sequences. Initial version: 0.8.4.
+- **kstuff-ng (Beta)** — A separate kstuff option, initially version 1.02. Use one kstuff variant per session. Upstream advertises 1.00–13.60 support, but UMTX2's own exploit still supports 1.00–5.50.
+- **Uploaded kstuff 1.15 builds** — Select `1.15-dr-test3` or `1.15-dr-test6-stable` under the existing experimental kstuff entry. The user expects these builds to target 4.xx; neither is hardware-tested here. The filename `stable` is not a verified stability claim. The existing 1.13 test8 REST default and Quick Launch sequence are unchanged.
+
+The two new GitHub entries track future releases and retain one version each. See [compatibility evidence and build hashes](docs/payload-compatibility.md) for firmware rules, provenance and remaining hardware checks.
 
 ## How to Use
 
@@ -76,7 +82,9 @@ This host also publishes its catalog as a JSON file in the format consumed by [i
 https://tylahibeb.github.io/umtx2/payloads.json
 ```
 
-Catalog contents: one entry per visible payload (deprecated/`sourceType: custom` payloads are filtered out), pointing at the default/latest version. Each item includes an optional SHA-256 `checksum` for download verification and an auto-derived `category` (Networking / Game / Hack / Tools / Uncategorized).
+Catalog contents: one default entry per visible payload, plus any versions explicitly listed in `catalogVersions` (deprecated/`sourceType: custom` payloads are filtered out). Each item includes an optional SHA-256 `checksum` for download verification and an auto-derived `category` (Networking / Game / Hack / Tools / Uncategorized).
+
+The two uploaded kstuff 1.15 builds appear as separately named entries in Payload Manager. They remain grouped as selectable versions under `kstuff-fpkg-test` in this host. These extra catalog entries do not change the host default or add those versions to its offline cache.
 
 ### Self-hosted
 
@@ -95,6 +103,8 @@ Additional credits to the PS5 homebrew community and all payload developers whos
 - **[ps5debug](https://github.com/idlesauce/ps5debug)** — [SiSTR0](https://github.com/SiSTR0), ctn123, [Dizz](https://github.com/Dizz), [golden](https://github.com/golden), [idlesauce](https://github.com/idlesauce)
 - **[ps5-kstuff](https://github.com/EchoStretch/kstuff)** — [sleirsgoevy](https://github.com/sleirsgoevy), [EchoStretch](https://github.com/EchoStretch), [john-tornblom](https://github.com/john-tornblom), [LightningMods](https://github.com/LightningMods), [BestPig](https://github.com/BestPig), [zecoxao](https://github.com/zecoxao), [buzzer-re](https://github.com/buzzer-re)
 - **[kstuff-lite](https://github.com/drakmor/kstuff-lite)** — [drakmor](https://github.com/drakmor) (Performance optimized fork)
+- **[kstuff-ng](https://github.com/EchoStretch/kstuff-ng)** — [EchoStretch](https://github.com/EchoStretch), [sleirsgoevy](https://github.com/sleirsgoevy), [drakmor](https://github.com/drakmor), and [upstream contributors](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.02)
+- **[WebKit Autoloader](https://github.com/itsPLK/ps5-webkit-autoloader)** — [itsPLK](https://github.com/itsPLK) and [upstream contributors](https://github.com/itsPLK/ps5-webkit-autoloader/blob/v0.8.4/README.md#credits)
 - **[ShadowMountPlus](https://github.com/drakmor/ShadowMountPlus)** — [drakmor](https://github.com/drakmor), [VoidWhisper](https://github.com/VoidWhisper), [BestPig](https://github.com/BestPig), [EchoStretch](https://github.com/EchoStretch), [Gezine](https://github.com/Gezine), [earthonion](https://github.com/earthonion), [LightningMods](https://github.com/LightningMods), [john-tornblom](https://github.com/john-tornblom)
 - **VoidShell** — [VoidWhisper](https://github.com/VoidWhisper) ([Ko-fi](https://ko-fi.com/voidwhisper))
 - **[Sonic Loader](https://git.earthonion.com/soniciso/sonicloader)** — soniciso, [VoidWhisper](https://github.com/VoidWhisper) (Lapy JB Daemon), [earthonion](https://git.earthonion.com/earthonion) (Web-based PS5 management dashboard)
