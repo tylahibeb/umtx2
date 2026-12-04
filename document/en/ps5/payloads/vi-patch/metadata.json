@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "1.9.2",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9.2/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.2/vi-patch.elf",
+      "hash": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05",
+      "fileSize": 1013608,
+      "releaseDate": "2026-12-03",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Artist and title:** the wheel shows **Artist - Title** from the song's own tags (MP3 and FLAC). Songs without tags still show the file name.",
+        "**R2 / L2 skip fixed:** skipping with the wheel open on Custom Before, it often needed 2 or 3 presses.",
+        "Fixes **Radio Volume** no longer goes silent by itself.",
+        "**No crash when loading a save** while Custom radio is on #135.",
+        "**Gyro Sensitivity X** and **Gyro Sensitivity Y:** separate sliders for left / right and up / down by [**FranLMSP**](https://github.com/FranLMSP) #151",
+        "**Gyro Invert X** and **Gyro Invert Y** new rows in the **VI-PATCH** tab \u2192 **Camera**.",
+        "---",
+        "**Use either the XML or the payload, not both.**",
+        "Send `vi-patch.elf` with your payload loader.",
+        "Start the game."
+      ]
+    },
+    {
       "version": "1.9.1",
       "fileName": "vi-patch.elf",
       "filePath": "payloads/vi-patch/1.9.1/vi-patch.elf",
@@ -21,7 +44,7 @@
       "hash": "38334bccd19fa12fe86b430b41873c0c635ec558c51f3ff53f03a487fa48eb2b",
       "fileSize": 979424,
       "releaseDate": "2026-12-02",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Removes the camera shake when **shooting**, from **explosions** and while **driving fast**.",

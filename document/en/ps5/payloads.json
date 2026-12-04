@@ -58,11 +58,11 @@
     {
       "name": "VI-Patch",
       "filename": "vi-patch.elf",
-      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.1/vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.2/vi-patch.elf",
       "description": "GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.",
-      "version": "1.9.1",
+      "version": "1.9.2",
       "category": "Game",
-      "checksum": "38334bccd19fa12fe86b430b41873c0c635ec558c51f3ff53f03a487fa48eb2b"
+      "checksum": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05"
     },
     {
       "name": "HearBridge PS5",
@@ -85,11 +85,11 @@
     {
       "name": "kstuff-ng (Beta)",
       "filename": "kstuff.elf",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.02/kstuff.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.03/kstuff.elf",
       "description": "Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.",
-      "version": "1.02",
+      "version": "1.03",
       "category": "Hack",
-      "checksum": "8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c"
+      "checksum": "f14010100ae5eff5c198f28e66cbe93e5f00c6fc3a276036025ea1e414e3c701"
     },
     {
       "name": "etaHEN",
