@@ -164,6 +164,28 @@ payloads:
       type: Unknown
       url: ""
 
+  # --- LeonidaLoader: User-supplied GTA VI story-mode menu loader ---
+  - id: leonida-loader
+    displayTitle: LeonidaLoader (Beta)
+    description: GTA VI story-mode mod menu for game 01.002.001. Load ps5debug-NG 1.3+ first (debugger port 744), then this payload and the game. Uploaded menu v0.5b; firmware compatibility is unverified.
+    authors: []
+    projectUrl: ""
+    sourceType: direct
+    sourceRepo: ""
+    sourcePattern: LeonidaLoader*.elf
+    toPort: 9021
+    supportedFirmwares: []
+    license:
+      type: Unknown
+      url: ""
+    manualVersions:
+      - version: "0.5b"
+        fileName: LeonidaLoader_v0.5b.elf
+        url: ""
+        isDefault: true
+        isPreRelease: true
+        releaseDate: ""
+
   # --- HearBridge: Bluetooth A2DP audio bridge (SBC headsets) ---
   # Stable unified builds; exclude older firmware-specific and MediaTek test assets.
   - id: hearbridge

@@ -1,6 +1,6 @@
 # Payload firmware compatibility audit
 
-Original audit reviewed 2026-10-19. Covers the **45 retained payload entries** (the 43 previously documented entries plus WebKit Autoloader Installer and kstuff-ng, reviewed 2026-12-03), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
+Original audit reviewed 2026-10-19. Covers the **46 retained payload entries** (the 45 previously documented entries plus the uploaded LeonidaLoader 0.5b), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
 
 The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/offsets/`, from 1.00 through 5.50. A payload supporting newer firmware does not extend the host exploit. A firmware rule also cannot certify dependency patches, console model, peripherals, game versions or individual payload features.
 
@@ -35,6 +35,7 @@ The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/
 | `elfldr` | 0.26 | No extra filter | [Source](https://github.com/ps5-payload-dev/elfldr/blob/v0.26/README.md). No numeric firmware matrix; initial injection uses kernel-exploit loader 9020. Do not infer range from dated exploit links. |
 | `byepervisor` | 1.1 | 12 exact points (1.00–2.70) | [Source](https://raw.githubusercontent.com/EchoStretch/Byepervisor/1.1/README.md). Retained the exact completed-firmware list from release 1.1. Do not broaden it to every 1.xx/2.xx firmware. |
 | `ps5debug-ng` | 1.3.2 | 52 exact points (3.00–13.60) | [Source](https://github.com/OpenSourcereR-dev/ps5debug-NG/blob/1.3.2/README.md#supported-firmwares). Added the explicit firmware allowlist from the pinned 1.3.2 README and installer switch. The installer aborts outside recognized points; 1.xx/2.xx are not supported. |
+| `leonida-loader` | 0.5b | No extra filter | User-supplied ELF, inspected without execution. Embedded diagnostics require GTA VI 01.002.001 and ps5debug-NG 1.3+ on port 744. No verified whole-payload firmware matrix or upstream release provenance; `[]` is not universal support. [Local metadata](../document/en/ps5/payloads/leonida-loader/metadata.json). |
 | `hearbridge` | 1.3.6 | No extra filter | [Source](https://github.com/X-F1REBALL-X/HearBridge-PS5/blob/v1.3.6/README.md). Added stable 1.3.6 with no maintained numerical filter. Upstream describes a unified firmware build and console Bluetooth support. Needs an ELF loader and A2DP/SBC headphones or speaker; no microphone. Hardware behavior on this host’s firmware was not tested. Stable releases only; exclude firmware-specific and MediaTek test assets. |
 | `orbit-store` | 1.3.5 | No extra filter | [Source](https://github.com/saawant12/orbit-store-ps5/blob/v1.3.5/README.md). ELF/browser path needs a homebrew ELF environment, loader, internet for direct downloads and writable storage. Upstream gives no numeric firmware allowlist; behavior depends on firmware, loader and ShadowMount version. Library requires the ShadowMount v1 local API. Native FFPKG requirements (kstuff and ShadowMountPlus) are separate. Hardware behavior is unverified. |
 | `ps5-game-compressor` | 1.0.4 | No extra filter | [Source](https://github.com/juma-sayeh/PS5-Game-Compressor/blob/v1.0.4/README.md#requirements). No firmware matrix. Actual capability depends on SMP and KStuff Lite, cannot label [] as guaranteed all-firmware support. |
@@ -116,6 +117,25 @@ The initial release assets publish these SHA-256 digests:
 | --- | ---: | --- |
 | `webkit-autoloader-installer_v0.8.4.elf` | 1,885,440 | `6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6` |
 | `kstuff.elf` (kstuff-ng v1.02) | 2,020,776 | `8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c` |
+
+## Uploaded LeonidaLoader build
+
+`leonida-loader` distributes the exact user upload `LeonidaLoader_v0.5b.elf` as a local `direct` source. It is the entry's default and is marked as a prerelease. The host, Payload Manager catalog and default-payload offline cache all include it. The existing Quick Launch sequence is unchanged; users must load its debugger dependency first.
+
+The file is 9,913,616 bytes, SHA-256 `7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338`. Its header identifies an x86-64 FreeBSD ELF PIE with debug information. Embedded strings distinguish `LEONIDA_VERSION=v0.5b` from the loader banner `LeonidaLoader 1.8`; the catalog follows the uploaded menu version.
+
+The uploaded binary contains these diagnostics:
+
+- `wrong debugger "%.60s". Needs ps5debug-NG 1.3 or newer.`
+- `the debugger on port 744 is not ps5debug-NG (no version answer). Load ps5debug-NG 1.3+.`
+- `GTA VI %s is not supported, nothing was changed. This menu works only on game version 01.002.001.`
+- `waiting for GTA VI... Start the game and load story mode: the menu loads by itself.`
+
+It expects title `PPSA38500`, but another diagnostic allows a different title when build bytes match. This is not treated as a strict title-only allowlist. Debugger port 744 is separate from the host's ELF injection port 9021.
+
+No original release for this exact upload, numerical firmware matrix or payload license was verified. An embedded AlexZero credit does not independently prove build provenance. Authors and project links remain unset, the license stays Unknown, and `supportedFirmwares: []` means no maintained firmware filter. Hardware behavior, including on the user's 4.xx firmware, remains untested.
+
+The [author site](https://goodfeelings.cc/) and a [secondary community guide](https://gta6modding.net/news/gta-6-leonida-mod-menu-ps5-jailbreak) provide context. The guide corroborates the filename and dependencies but is not used to certify firmware support or source provenance. The separate OpenLeonidaLoader reconstruction is not the source of this uploaded binary. Future updates require a new explicitly supplied or verified build; this local entry does not track an unrelated repository.
 
 ## Maintaining the rules
 

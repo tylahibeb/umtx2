@@ -1,0 +1,28 @@
+{
+  "id": "leonida-loader",
+  "displayTitle": "LeonidaLoader (Beta)",
+  "description": "GTA VI story-mode mod menu for game 01.002.001. Load ps5debug-NG 1.3+ first (debugger port 744), then this payload and the game. Uploaded menu v0.5b; firmware compatibility is unverified.",
+  "authors": [],
+  "projectUrl": "",
+  "sourceRepo": "",
+  "toPort": 9021,
+  "license": {
+    "type": "Unknown",
+    "url": ""
+  },
+  "supportedFirmwares": [],
+  "versions": [
+    {
+      "version": "0.5b",
+      "fileName": "LeonidaLoader_v0.5b.elf",
+      "filePath": "payloads/leonida-loader/0.5b/LeonidaLoader_v0.5b.elf",
+      "downloadUrl": "",
+      "hash": "7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338",
+      "fileSize": 9913616,
+      "releaseDate": "",
+      "isDefault": true,
+      "isPreRelease": true,
+      "changelog": []
+    }
+  ]
+}

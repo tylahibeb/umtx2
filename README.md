@@ -51,6 +51,7 @@ etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz,
 - **WebKit Autoloader Installer** — Installs the upstream homescreen app and cached autoloader page on an already jailbroken PS5. Reboot once after installation. This is a setup tool; keep it out of routine Quick Launch sequences. Initial version: 0.8.4.
 - **kstuff-ng (Beta)** — A separate kstuff option, initially version 1.02. Use one kstuff variant per session. Upstream advertises 1.00–13.60 support, but UMTX2's own exploit still supports 1.00–5.50.
 - **Uploaded kstuff 1.15 builds** — Select `1.15-dr-test3` or `1.15-dr-test6-stable` under the existing experimental kstuff entry. The user expects these builds to target 4.xx; neither is hardware-tested here. The filename `stable` is not a verified stability claim. The existing 1.13 test8 REST default and Quick Launch sequence are unchanged.
+- **LeonidaLoader (Beta)** — Uploaded menu v0.5b for GTA VI 01.002.001. Load ps5debug-NG 1.3+ first, then LeonidaLoader and the game. Included in the host, Payload Manager catalog and default offline cache; firmware compatibility is unverified.
 
 The two new GitHub entries track future releases and retain one version each. See [compatibility evidence and build hashes](docs/payload-compatibility.md) for firmware rules, provenance and remaining hardware checks.
 
