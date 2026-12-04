@@ -58,11 +58,11 @@
     {
       "name": "VI-Patch",
       "filename": "vi-patch.elf",
-      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.2/vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.3/vi-patch.elf",
       "description": "GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.",
-      "version": "1.9.2",
+      "version": "1.9.3",
       "category": "Game",
-      "checksum": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05"
+      "checksum": "58eeca5798b58d480a256283c4814877fc721faddb09ea8dcdd4e72c6778785a"
     },
     {
       "name": "LeonidaLoader (Beta)",

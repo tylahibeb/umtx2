@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "1.9.3",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9.3/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.3/vi-patch.elf",
+      "hash": "58eeca5798b58d480a256283c4814877fc721faddb09ea8dcdd4e72c6778785a",
+      "fileSize": 1096504,
+      "releaseDate": "2026-12-04",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Music folders:** make folders inside your `radio` folder, one per playlist (up to 16). With the radio wheel open on Custom, press **L3** to switch to the next folder.",
+        "Each folder shows its own **name** and **picture** in the wheel.",
+        "Picture: Put `cover.png` or `cover.jpg` in the folder.",
+        "```",
+        "/data/vi-patch/radio/",
+        "\u251c\u2500\u2500 song.mp3          \u2190 songs here play as \"Custom\"",
+        "\u251c\u2500\u2500 Chill/",
+        "\u2502   \u251c\u2500\u2500 song1.mp3",
+        "\u2502   \u2514\u2500\u2500 cover.jpg     \u2190 the folder's picture",
+        "\u2514\u2500\u2500 Rock/"
+      ]
+    },
+    {
       "version": "1.9.2",
       "fileName": "vi-patch.elf",
       "filePath": "payloads/vi-patch/1.9.2/vi-patch.elf",
@@ -21,7 +44,7 @@
       "hash": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05",
       "fileSize": 1013608,
       "releaseDate": "2026-12-03",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Artist and title:** the wheel shows **Artist - Title** from the song's own tags (MP3 and FLAC). Songs without tags still show the file name.",
