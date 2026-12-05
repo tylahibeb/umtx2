@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "1.9.4",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9.4/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.4/vi-patch.elf",
+      "hash": "83bad0e843b0e7c51c29f0db70717458ac89df8f65ba44a0af748b40432d84b3",
+      "fileSize": 1096640,
+      "releaseDate": "2026-12-04",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Gore dead bodies:** dead bodies can now lose their head, arms and legs too, not only living ones.",
+        "**Dismemberment:** sets the chance that a hit cuts off the head, arm or leg you shoot.",
+        "| Setting | Chance | Result |",
+        "|:---:|:---:|---|",
+        "| **0** | \u25b1\u25b1\u25b1\u25b1 | normal game |",
+        "| **25%** | \u25b0\u25b1\u25b1\u25b1 | about 1 in 4 hits cuts |",
+        "| **50%** | \u25b0\u25b0\u25b1\u25b1 | about 1 in 2 hits cuts |",
+        "| **100%** | \u25b0\u25b0\u25b0\u25b0 | **one shot cuts** |",
+        "<br>",
+        "**Payload:** **Gore Dead Bodies** (on / off) and **Dismemberment** (0-100) in **Settings \u2192 VI-PATCH**."
+      ]
+    },
+    {
       "version": "1.9.3",
       "fileName": "vi-patch.elf",
       "filePath": "payloads/vi-patch/1.9.3/vi-patch.elf",
@@ -21,7 +44,7 @@
       "hash": "58eeca5798b58d480a256283c4814877fc721faddb09ea8dcdd4e72c6778785a",
       "fileSize": 1096504,
       "releaseDate": "2026-12-04",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Music folders:** make folders inside your `radio` folder, one per playlist (up to 16). With the radio wheel open on Custom, press **L3** to switch to the next folder.",
