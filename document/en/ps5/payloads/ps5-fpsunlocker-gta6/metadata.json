@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.1.0",
+      "fileName": "ViceTuner_v2.1.0.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.1.0/ViceTuner_v2.1.0.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.1.0/ViceTuner_v2.1.0.elf",
+      "hash": "96fa56c7915721136f6270efa15aefb833fe765363f57b12b42246f78c16a505",
+      "fileSize": 473648,
+      "releaseDate": "2026-12-06",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Much cleaner image & less ghosting on 40 -> 80: Rebuilt how generated frames are timed and blended, eliminating square artifacts during fast camera pans and noticeably reducing ghosting around characters and edges in both HDR and SDR.",
+        "Faster camera response (DualSense ATW): Added live right-stick camera prediction for generated frames, cutting camera-pan visual latency by up to ~8-12.5 ms on 40 -> 80 (~30-40 ms more responsive than stock 30 FPS @ 60 Hz overall) while keeping your character, hair, and HUD sharp and locked.",
+        "Rock-solid 40 -> 80 pacing on 120 Hz displays: Improved frame pacing using real hardware display timing for smooth, consistent 40 -> 80 output.",
+        "No more frozen corner boxes: Cleaned up HUD protection zones so the top and bottom corners of the screen stay smooth instead of looking frozen at half framerate.",
+        "Note on 30 -> 60: 30 -> 60 FrameGen received stability and pacing fixes, but remains highly experimental -- 40 -> 80 on 120 Hz displays is currently much smoother and more stable, and is the recommended FG mode.",
+        "Works alongside VI-Patch, Leonida Menu, CheatRunner, and other GTAVI patches: Moved ViceTuner's FrameGen runtime out of the main game executable and added safety checks so ViceTuner no longer conflicts with or overwrites other patches.",
+        "Fixed CE-108255-1 startup crash on FW < 12.00 (e.g. 10.01 backports with ShadowMount): Added a short early-boot delay before freezing the game process on firmware below 12.00 so the backport loader finishes initializing cleanly.",
+        "Dynamic Weather selector: Choose between Auto (Chapter), Foggy, Rainy, Sunny, or Stormy weather cycles directly from the Web UI (weather changes naturally over a few minutes).",
+        "All visual settings now stay saved: Disable Vignette, Disable Film Grain, Disable Chromatic Aberration, saved visual presets, camera settings, and Anti-Downgrade toggles are now automatically restored every time you launch the game.",
+        "Fixed dark screen with Sky & Side Darkening Fix at launch: Pointed Sky Fix at the game's built-in read-only constants so the picture stays bright from startup without toggling (PR #74, fixes #62)."
+      ]
+    },
+    {
       "version": "2.0.0",
       "fileName": "ViceTuner_v2.0.0.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.0.0/ViceTuner_v2.0.0.elf",
@@ -21,7 +44,7 @@
       "hash": "a1053262b03730a0854be070f61cda08379a4201955bb2c2e248714b1ccfaba5",
       "fileSize": 456040,
       "releaseDate": "2026-12-04",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Major update rebranding GTA VI FPS Unlocker into **ViceTuner** \u2014 an all-in-one live runtime tuner for GTA VI (`PPSA01547` / `PPSA29660` / `PPSA38500`, `v01.002.001` & `v01.002.002`) on PS5 & PS5 Pro.",

@@ -57,12 +57,12 @@
     },
     {
       "name": "GTA VI FPS Unlocker",
-      "filename": "ViceTuner_v2.0.0.elf",
-      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.0.0/ViceTuner_v2.0.0.elf",
+      "filename": "ViceTuner_v2.1.0.elf",
+      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.1.0/ViceTuner_v2.1.0.elf",
       "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "Game",
-      "checksum": "a1053262b03730a0854be070f61cda08379a4201955bb2c2e248714b1ccfaba5"
+      "checksum": "96fa56c7915721136f6270efa15aefb833fe765363f57b12b42246f78c16a505"
     },
     {
       "name": "VI-Patch",
