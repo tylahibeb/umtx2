@@ -52,8 +52,9 @@ etaHEN, elfldr, ftpsrv, websrv, gdbsrv, klogsrv, shsrv, ps5debug, ps5debug-dizz,
 - **kstuff-ng (Beta)** — A separate kstuff option, initially version 1.02. Use one kstuff variant per session. Upstream advertises 1.00–13.60 support, but UMTX2's own exploit still supports 1.00–5.50.
 - **Uploaded kstuff 1.15 builds** — Select `1.15-dr-test3` or `1.15-dr-test6-stable` under the existing experimental kstuff entry. The user expects these builds to target 4.xx; neither is hardware-tested here. The filename `stable` is not a verified stability claim. The existing 1.13 test8 REST default and Quick Launch sequence are unchanged.
 - **LeonidaLoader (Beta)** — Uploaded menu v0.6 for GTA VI 01.002.001, with v0.5b kept as a fallback. Load ps5debug-NG 1.3+ first, then LeonidaLoader before story mode. Updated in the host, Payload Manager catalog and default offline cache. The supplied archive reports testing on FW 11.40/13.42; 4.xx is unverified.
+- **PS5 MVFG** — Recommended resident frame-generation launcher, initially v0.9, for GTA VI PPSA38500 v01.002.001 on PS5 and PS5 Pro. Requires kstuff and your own Lossless Scaling 3.2.2.0 `Lossless.dll` at `/data/ps5-lsfg/Lossless.dll`, including for MOTION/FSR3. Close the game before loading; open the menu with L1 + R1 + touchpad. Avoid overlapping game patches. Included in the host, Payload Manager catalog and default offline cache.
 
-The two new GitHub entries track future releases and retain one version each. See [compatibility evidence and build hashes](docs/payload-compatibility.md) for firmware rules, provenance and remaining hardware checks.
+WebKit Autoloader, kstuff-ng and PS5 MVFG track future stable GitHub releases and retain one version each. See [compatibility evidence and build hashes](docs/payload-compatibility.md) for firmware rules, provenance and remaining hardware checks.
 
 ## How to Use
 

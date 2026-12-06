@@ -129,6 +129,25 @@ payloads:
       type: "GPL-3.0"
       url: "https://github.com/notmaj0r/CheatRunner/blob/main/LICENSE"
 
+  # --- PS5 MVFG: Recommended resident frame-generation launcher ---
+  - id: ps5-mvfg
+    displayTitle: PS5 MVFG
+    description: GTA VI frame generation for PPSA38500 v01.002.001 (PS5/Pro). Load with the game closed after kstuff. Requires your own Lossless Scaling 3.2.2.0 Lossless.dll at /data/ps5-lsfg/Lossless.dll. Resident until reboot; avoid overlapping game patches.
+    authors:
+      - Swordpdf
+    projectUrl: https://github.com/Swordpdf/ps5-mvfg
+    sourceType: github-release
+    sourceRepo: Swordpdf/ps5-mvfg
+    sourcePattern: auto-mvfg120.elf
+    sourceExcludePatterns: ["mvfg120.elf", "fwprobe.elf", "auto-baseps5.elf", "baseps5.elf", "lsfg60.elf", "*.zip"]
+    includePrereleases: false
+    maxVersions: 1
+    toPort: 9021
+    supportedFirmwares: []
+    license:
+      type: GPL-3.0-or-later
+      url: https://github.com/Swordpdf/ps5-mvfg/blob/v0.9/LICENSE
+
   # --- GTA VI FPS Unlocker: Frame-rate and resolution controls ---
   - id: ps5-fpsunlocker-gta6
     displayTitle: GTA VI FPS Unlocker
