@@ -67,11 +67,11 @@
     {
       "name": "VI-Patch",
       "filename": "vi-patch.elf",
-      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.4/vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.5/vi-patch.elf",
       "description": "GTA VI patches for PPSA38500 v01.002.001/v01.002.002, including 60 FPS and weather fixes. Load before the game; do not combine with VI-Patch XML or overlapping game patches.",
-      "version": "1.9.4",
+      "version": "1.9.5",
       "category": "Game",
-      "checksum": "83bad0e843b0e7c51c29f0db70717458ac89df8f65ba44a0af748b40432d84b3"
+      "checksum": "eb73a9fa21c6a35dd64bcc231e640bb06e7eb2a1233687849e7861ce20f83aa6"
     },
     {
       "name": "LeonidaLoader (Beta)",
@@ -84,12 +84,12 @@
     },
     {
       "name": "HearBridge PS5",
-      "filename": "HearBridge-1.4.3.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.3/HearBridge-1.4.3.elf",
+      "filename": "HearBridge-1.4.4.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.4/HearBridge-1.4.4.elf",
       "description": "Bluetooth game and system audio for A2DP SBC headsets using the console Bluetooth. Control WebUI on port 8090.",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "category": "Uncategorized",
-      "checksum": "f9cd0952d1dd9bc8f1c48a974c8575a5de4646678c2cbb3669110d5ba7db3fef"
+      "checksum": "25ae2e73a2ec0627c4d45f61a5f7c420fe688cbb4a7de2cf4167764d95d0f3d8"
     },
     {
       "name": "kstuff-lite (drakmor fork)",

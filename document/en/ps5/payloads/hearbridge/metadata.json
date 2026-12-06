@@ -15,6 +15,26 @@
   "supportedFirmwares": [],
   "versions": [
     {
+      "version": "1.4.4",
+      "fileName": "HearBridge-1.4.4.elf",
+      "filePath": "payloads/hearbridge/1.4.4/HearBridge-1.4.4.elf",
+      "downloadUrl": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.4/HearBridge-1.4.4.elf",
+      "hash": "25ae2e73a2ec0627c4d45f61a5f7c420fe688cbb4a7de2cf4167764d95d0f3d8",
+      "fileSize": 1059296,
+      "releaseDate": "2026-12-06",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Other pkg icons no longer reset on every start (#18)",
+        "Sound no longer cuts out while it still shows Streaming (#40)",
+        "Starting HearBridge no longer stops other payloads",
+        "Backup keeps all game profiles",
+        "UI fixes: boost warning, readable codecs, tooltips (#52)",
+        "Better logs and diagnostics (#25, #32, #61)",
+        "Control page loads faster"
+      ]
+    },
+    {
       "version": "1.4.3",
       "fileName": "HearBridge-1.4.3.elf",
       "filePath": "payloads/hearbridge/1.4.3/HearBridge-1.4.3.elf",
@@ -22,7 +42,7 @@
       "hash": "f9cd0952d1dd9bc8f1c48a974c8575a5de4646678c2cbb3669110d5ba7db3fef",
       "fileSize": 976144,
       "releaseDate": "2026-11-19",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**HearBridge 1.4.3**",

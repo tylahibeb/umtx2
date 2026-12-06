@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "1.9.5",
+      "fileName": "vi-patch.elf",
+      "filePath": "payloads/vi-patch/1.9.5/vi-patch.elf",
+      "downloadUrl": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.5/vi-patch.elf",
+      "hash": "eb73a9fa21c6a35dd64bcc231e640bb06e7eb2a1233687849e7861ce20f83aa6",
+      "fileSize": 1096704,
+      "releaseDate": "2026-12-06",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Explosion dismemberment:** explosions used to only sometimes take off an arm or a leg and most of the time the body just flies away whole. Now every explosion near a person blows **arms, legs and heads off**: rockets, grenades, cars blowing up.",
+        "Works on the living **and on dead bodies**, and together with **Gore dead bodies**.",
+        "Always Professional: Keeps Jason and Lucia's criminal profile at Professional, no matter how many crimes they commit. Works on old saves too",
+        "New: **Explosion dismemberment** and **No criminal profile**.",
+        "---",
+        "**Use either the XML or the payload, not both.**",
+        "Send `vi-patch.elf` with your payload loader.",
+        "Start the game.",
+        "60 FPS and Weather fix on by default. you can enable other patches in-game settings or in  `/data/vi-patch/vipatch.txt`",
+        "> [!TIP]"
+      ]
+    },
+    {
       "version": "1.9.4",
       "fileName": "vi-patch.elf",
       "filePath": "payloads/vi-patch/1.9.4/vi-patch.elf",
@@ -21,7 +44,7 @@
       "hash": "83bad0e843b0e7c51c29f0db70717458ac89df8f65ba44a0af748b40432d84b3",
       "fileSize": 1096640,
       "releaseDate": "2026-12-04",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Gore dead bodies:** dead bodies can now lose their head, arms and legs too, not only living ones.",
