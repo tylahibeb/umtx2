@@ -167,7 +167,7 @@ payloads:
   # --- LeonidaLoader: User-supplied GTA VI story-mode menu loader ---
   - id: leonida-loader
     displayTitle: LeonidaLoader (Beta)
-    description: GTA VI story-mode mod menu for game 01.002.001. Load ps5debug-NG 1.3+ first (debugger port 744), then this payload and the game. Uploaded menu v0.5b; firmware compatibility is unverified.
+    description: GTA VI story-mode mod menu for game 01.002.001. Load ps5debug-NG 1.3+ first (debugger port 744), then this payload before story mode. Uploaded menu v0.6; archive reports testing on FW 11.40/13.42, with 4.xx unverified.
     authors: []
     projectUrl: ""
     sourceType: direct
@@ -179,10 +179,16 @@ payloads:
       type: Unknown
       url: ""
     manualVersions:
+      - version: "0.6"
+        fileName: LeonidaLoader_v0.6.elf
+        url: ""
+        isDefault: true
+        isPreRelease: true
+        releaseDate: ""
       - version: "0.5b"
         fileName: LeonidaLoader_v0.5b.elf
         url: ""
-        isDefault: true
+        isDefault: false
         isPreRelease: true
         releaseDate: ""
 

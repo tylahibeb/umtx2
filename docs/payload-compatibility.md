@@ -1,6 +1,6 @@
 # Payload firmware compatibility audit
 
-Original audit reviewed 2026-10-19. Covers the **46 retained payload entries** (the 45 previously documented entries plus the uploaded LeonidaLoader 0.5b), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
+Original audit reviewed 2026-10-19. Covers the **46 retained payload entries** (the 45 previously documented entries plus the uploaded LeonidaLoader, now updated to 0.6), their audited default versions, configured rules, generated metadata and browser filtering. Upstream evidence was checked at the default release/tag where available. This is a documentation/source audit, **not execution on a PS5**.
 
 The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/offsets/`, from 1.00 through 5.50. A payload supporting newer firmware does not extend the host exploit. A firmware rule also cannot certify dependency patches, console model, peripherals, game versions or individual payload features.
 
@@ -35,7 +35,7 @@ The host’s kernel exploit supports the 29 firmware points in `document/en/ps5/
 | `elfldr` | 0.26 | No extra filter | [Source](https://github.com/ps5-payload-dev/elfldr/blob/v0.26/README.md). No numeric firmware matrix; initial injection uses kernel-exploit loader 9020. Do not infer range from dated exploit links. |
 | `byepervisor` | 1.1 | 12 exact points (1.00–2.70) | [Source](https://raw.githubusercontent.com/EchoStretch/Byepervisor/1.1/README.md). Retained the exact completed-firmware list from release 1.1. Do not broaden it to every 1.xx/2.xx firmware. |
 | `ps5debug-ng` | 1.3.2 | 52 exact points (3.00–13.60) | [Source](https://github.com/OpenSourcereR-dev/ps5debug-NG/blob/1.3.2/README.md#supported-firmwares). Added the explicit firmware allowlist from the pinned 1.3.2 README and installer switch. The installer aborts outside recognized points; 1.xx/2.xx are not supported. |
-| `leonida-loader` | 0.5b | No extra filter | User-supplied ELF, inspected without execution. Embedded diagnostics require GTA VI 01.002.001 and ps5debug-NG 1.3+ on port 744. No verified whole-payload firmware matrix or upstream release provenance; `[]` is not universal support. [Local metadata](../document/en/ps5/payloads/leonida-loader/metadata.json). |
+| `leonida-loader` | 0.6 | No extra filter | User-supplied ELF, inspected without execution. Embedded diagnostics require GTA VI 01.002.001 and ps5debug-NG 1.3+ on port 744. Archive README reports testing on FW 11.40/13.42; 4.xx remains unverified. These tested points are not an exclusive firmware matrix; `[]` is not universal support. [Local metadata](../document/en/ps5/payloads/leonida-loader/metadata.json). |
 | `hearbridge` | 1.3.6 | No extra filter | [Source](https://github.com/X-F1REBALL-X/HearBridge-PS5/blob/v1.3.6/README.md). Added stable 1.3.6 with no maintained numerical filter. Upstream describes a unified firmware build and console Bluetooth support. Needs an ELF loader and A2DP/SBC headphones or speaker; no microphone. Hardware behavior on this host’s firmware was not tested. Stable releases only; exclude firmware-specific and MediaTek test assets. |
 | `orbit-store` | 1.3.5 | No extra filter | [Source](https://github.com/saawant12/orbit-store-ps5/blob/v1.3.5/README.md). ELF/browser path needs a homebrew ELF environment, loader, internet for direct downloads and writable storage. Upstream gives no numeric firmware allowlist; behavior depends on firmware, loader and ShadowMount version. Library requires the ShadowMount v1 local API. Native FFPKG requirements (kstuff and ShadowMountPlus) are separate. Hardware behavior is unverified. |
 | `ps5-game-compressor` | 1.0.4 | No extra filter | [Source](https://github.com/juma-sayeh/PS5-Game-Compressor/blob/v1.0.4/README.md#requirements). No firmware matrix. Actual capability depends on SMP and KStuff Lite, cannot label [] as guaranteed all-firmware support. |
@@ -118,24 +118,28 @@ The initial release assets publish these SHA-256 digests:
 | `webkit-autoloader-installer_v0.8.4.elf` | 1,885,440 | `6224b1d4e221b3dcae1f198883ee998f16c824e518112e64189c5d1d376ed8d6` |
 | `kstuff.elf` (kstuff-ng v1.02) | 2,020,776 | `8c98e80dd2d8f36aadec31cfffc6cd11ca461e8fe5d12c14c4fc8d352d881b3c` |
 
-## Uploaded LeonidaLoader build
+## Uploaded LeonidaLoader builds
 
-`leonida-loader` distributes the exact user upload `LeonidaLoader_v0.5b.elf` as a local `direct` source. It is the entry's default and is marked as a prerelease. The host, Payload Manager catalog and default-payload offline cache all include it. The existing Quick Launch sequence is unchanged; users must load its debugger dependency first.
+`leonida-loader` distributes the exact `LeonidaLoader_v0.6.elf` from the user-supplied `LeonidaMenu_v0.6.zip` as a local `direct` source. Version 0.6 is the default in the host, Payload Manager catalog and default-payload offline cache. Version 0.5b remains selectable as a fallback. The existing `LeonidaLoader (Beta)` name and prerelease classification are retained conservatively; the archive does not declare the whole payload beta or stable. Keeping the catalog name also preserves Payload Manager's name-derived identity. The existing Quick Launch sequence is unchanged; users must load its debugger dependency first.
 
-The file is 9,913,616 bytes, SHA-256 `7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338`. Its header identifies an x86-64 FreeBSD ELF PIE with debug information. Embedded strings distinguish `LEONIDA_VERSION=v0.5b` from the loader banner `LeonidaLoader 1.8`; the catalog follows the uploaded menu version.
+The v0.6 archive is 6,164,072 bytes, SHA-256 `b745d575967c32ce6d214258b2cbd7a92f124f19c54684495566b8fd801c4ba0`. Its ELF is 15,808,504 bytes, SHA-256 `c4024da2a8e6e1958fb61c83de31e1427ddce7d9740f81f20db515cd6a8dccf0`. The ELF header identifies an x86-64 FreeBSD PIE with debug information. Embedded strings distinguish `LEONIDA_VERSION=v0.6` from the loader banner `LeonidaLoader 1.9`; the catalog follows the uploaded menu version.
 
-The uploaded binary contains these diagnostics:
+The archive's `README.txt` states `Game 01.002.001. Tested on firmware 11.40 and 13.42. Loader 1.9.` and describes the ELF as `the menu. This is the only file the PS5 needs`. These are claims from the supplied archive, not independent hardware tests. Its language template and documentation are optional. The bundled PC `LeonidaWebServer` is needed only for the in-game phone's web browser feature; it is not a PS5 payload and is not included in the payload catalog.
+
+The v0.6 binary contains these diagnostics:
 
 - `wrong debugger "%.60s". Needs ps5debug-NG 1.3 or newer.`
 - `the debugger on port 744 is not ps5debug-NG (no version answer). Load ps5debug-NG 1.3+.`
 - `GTA VI %s is not supported, nothing was changed. This menu works only on game version 01.002.001.`
-- `waiting for GTA VI... Start the game and load story mode: the menu loads by itself.`
+- `waiting for ps5debug... Load ps5debug-NG (port 744): the loader goes on by itself. No "loaded!" from NG = it did not start (check kstuff / payload loader).`
 
-It expects title `PPSA38500`, but another diagnostic allows a different title when build bytes match. This is not treated as a strict title-only allowlist. Debugger port 744 is separate from the host's ELF injection port 9021.
+It expects title `PPSA38500`, but another diagnostic allows a different title when build bytes match. This is not treated as a strict title-only allowlist. Debugger port 744 is separate from the host's ELF injection port 9021. The archive instructs loading from the home or title screen before story mode for the Close game fix. Its changelog reports that v0.6 waits for ps5debug, migrates older `/data/leonida` files automatically and adds an experimental ViceOnline feature. The archive warns that Mission Replay and save-changing inventory options modify story data and recommends backing up the save first.
 
-No original release for this exact upload, numerical firmware matrix or payload license was verified. An embedded AlexZero credit does not independently prove build provenance. Authors and project links remain unset, the license stays Unknown, and `supportedFirmwares: []` means no maintained firmware filter. Hardware behavior, including on the user's 4.xx firmware, remains untested.
+The retained v0.5b upload is 9,913,616 bytes, SHA-256 `7e9e78eef279ffd912852583ba4f0bc6176b4fad316f711b807663427a871338`, with embedded `LEONIDA_VERSION=v0.5b` and loader banner `LeonidaLoader 1.8`. Its binary is unchanged and is no longer included in the default-payload offline cache.
 
-The [author site](https://goodfeelings.cc/) and a [secondary community guide](https://gta6modding.net/news/gta-6-leonida-mod-menu-ps5-jailbreak) provide context. The guide corroborates the filename and dependencies but is not used to certify firmware support or source provenance. The separate OpenLeonidaLoader reconstruction is not the source of this uploaded binary. Future updates require a new explicitly supplied or verified build; this local entry does not track an unrelated repository.
+No original public release for these exact uploads or payload license was verified. An embedded AlexZero credit does not independently prove build provenance. Authors and project links remain unset, the license stays Unknown, and `supportedFirmwares: []` means no maintained firmware filter. The two firmware versions listed in the v0.6 archive do not establish an exclusive allowlist. Hardware behavior, including on the user's 4.xx firmware, remains untested here.
+
+The [author site](https://goodfeelings.cc/) and a [secondary community guide](https://gta6modding.net/news/gta-6-leonida-mod-menu-ps5-jailbreak) provide background for the earlier v0.5b upload. They are not used to certify v0.6 firmware support or source provenance. The separate OpenLeonidaLoader reconstruction is not the source of these uploaded binaries. Future updates require a new explicitly supplied or verified build; this local entry does not track an unrelated repository.
 
 ## Maintaining the rules
 
