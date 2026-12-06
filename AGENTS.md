@@ -11,7 +11,7 @@ UMTX2 is a static PS5 web host served from `document/en/ps5/`. Its entry point i
 There is no build step. Run commands from the repository root. Match CI with Python 3.12, Node.js 20, and PyYAML. Payload maintenance also needs `requests`.
 
 - `python3 -m http.server 8000 --bind 127.0.0.1 --directory document/en/ps5`: preview locally at `http://127.0.0.1:8000`.
-- `npm test`: run all 13 test categories.
+- `npm test`: run all 15 test categories.
 - `npm run test:js-syntax`: check every JavaScript file with `node --check`.
 - `python3 .github/scripts/build_catalog.py`: rebuild `payloads.json` from YAML and existing metadata without network access.
 - `python3 appcache_manifest_generator.py -d document/en/ps5`: regenerate offline artifacts after UI, asset, or default-payload changes.

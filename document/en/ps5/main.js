@@ -536,6 +536,14 @@ async function main(userlandRW, wkOnly = false) {
 
         const data = await response.arrayBuffer();
 
+        // Release binaries can exceed the initial staging buffer. Allocate first
+        // so a failed growth leaves the current buffer and capacity intact.
+        if (data.byteLength > elf_store_size) {
+            const largerStore = p.malloc(data.byteLength, 1);
+            elf_store = largerStore;
+            elf_store_size = data.byteLength;
+        }
+
         let byteArray;
         if (elf_store.backing.BYTES_PER_ELEMENT == 1) {
             byteArray = new Uint8Array(data);

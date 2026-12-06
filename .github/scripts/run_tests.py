@@ -489,6 +489,18 @@ def test_launch_settings():
         raise AssertionError(result.stdout + result.stderr)
     print_success("Payload ordering, saved launch settings and launch sequencing regressions passed")
 
+
+def test_payload_loading():
+    """Exercise large payload staging and complete socket writes without a PS5."""
+    result = subprocess.run(
+        [sys.executable, str(Path(__file__).with_name("test_payload_loading.py"))],
+        capture_output=True, text=True
+    )
+    if result.returncode:
+        raise AssertionError(result.stdout + result.stderr)
+    print_success("Large payload staging, buffer reuse and socket transfer regressions passed")
+
+
 def main():
     """Run all tests and report results."""
     print(f"\n{Colors.BLUE}{'='*60}")
@@ -510,6 +522,7 @@ def main():
         ("Firmware Offsets", test_firmware_offsets),
         ("Firmware Compatibility", test_firmware_compatibility),
         ("Launch Settings", test_launch_settings),
+        ("Payload Loading", test_payload_loading),
     ]
     
     passed = 0
