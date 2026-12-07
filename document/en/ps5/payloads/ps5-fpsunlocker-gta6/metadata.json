@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.1.1",
+      "fileName": "ViceTuner_v2.1.1.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.1.1/ViceTuner_v2.1.1.elf",
+      "downloadUrl": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.1.1/ViceTuner_v2.1.1.elf",
+      "hash": "8378200a9e42f173d530dd6a0f5ba1970518712f2a8f32e0c2dc1cb53661e639",
+      "fileSize": 474416,
+      "releaseDate": "2026-12-07",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "A focused stability, Frame Generation smoothness, and quality-of-life update for PS5 & PS5 Pro.",
+        "**Fixed minimap, subtitle & popup ghosting regression (#76):** Widened the bottom-left minimap mask (`700x540` at 4K) and split the static-pixel guard into `0.006` globally (keeping smooth roads, sky, and slow camera pans interpolating cleanly) and `0.025` in the bottom 25% of the screen (keeping subtitles, phone notifications, and street names sharp).",
+        "**Fixed fast 4K camera-pan drops to base FPS:** Raised the motion-vector sentinel cutoff in `fg_blend.s` from `400 px` to `1200 px` so full-stick 4K camera spins (`> 400 px` half-frame) are no longer treated as RAGE `-10000` sentinels and keep interpolating smoothly.",
+        "**Live DualSense ATW toggle (`atw=1`):** Toggle right-stick Asynchronous Timewarp ON/OFF live in the Web UI (**Performance** tab) without restarting the game.",
+        "**Per-reason FG skip telemetry:** Logs exact skip breakdown (`fence / gap / late / pend / rc`) for faster troubleshooting.",
+        "**Automatic 120 FPS in Pause & Map menus (120 Hz displays):** Automatically unlocks Pause and Map screens to 120 FPS (and pauses FrameGen cleanly while in menus) across **all modes** \u2014 FrameGen (`fg=1`), VRR LFC (`lfc=1`), and pure native (`fg=0, lfc=0`) \u2014 then immediately restores your gameplay FPS cap on resume.",
+        "**New Visuals controls & slider persistence (#73):** Added live **Color Temperature** slider (`sl_color_temp`) and **Disable Lens Distortion** toggle (`no_lens_dist`), and persisted all live Visuals sliders (`Saturation`, `Exposure`, `Color Temperature`, `Bloom`) and toggles in `/data/vicetuner/config.txt` across restarts.",
+        "**Future-proofing AOB fallback:** Added a zero-cost fast-path AOB signature fallback (`+/-256 KB` around known RVAs) for core FPS, `fwTimer`, `TAA2U`/`PSSR`, and quality patches \u2014 zero boot overhead on `01.002.001/002`, ready for future game updates.",
+        "**Live DRS even-height alignment:** Aligned live DRS width to multiples of 32 so 16:9 internal heights are never odd across `res_pct = 45..100%` (covered by host unit tests).",
+        "**Defensive core fixes:** Bounded 3-attempt session patching retry, verified `VT_DRS_SCALE_RVA` write before patching `TAA2U`/`PSSR`, fixed `lfc_runtime` `held_rate` revert on first-rate failure, cleared fake Web UI URL on socket bind failure, and guarded `init_ps5_sys_syms()`."
+      ]
+    },
+    {
       "version": "2.1.0",
       "fileName": "ViceTuner_v2.1.0.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.1.0/ViceTuner_v2.1.0.elf",
@@ -21,7 +44,7 @@
       "hash": "96fa56c7915721136f6270efa15aefb833fe765363f57b12b42246f78c16a505",
       "fileSize": 473648,
       "releaseDate": "2026-12-06",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Much cleaner image & less ghosting on 40 -> 80: Rebuilt how generated frames are timed and blended, eliminating square artifacts during fast camera pans and noticeably reducing ghosting around characters and edges in both HDR and SDR.",
