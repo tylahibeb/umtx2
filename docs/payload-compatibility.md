@@ -89,7 +89,7 @@ The downloaded ELF is 41,997,992 bytes, SHA-256 `561a8e8015d9564d44e32b58a84e129
 
 ## Uploaded kstuff test builds
 
-`kstuff-fpkg-test` offers five user-supplied prereleases under one host entry. The existing 1.13 test8 REST remains its default in the host, the Payload Manager catalog and the offline cache. All five versions are selectable in the host's payload settings. Quick Launch defaults are unchanged.
+`kstuff-fpkg-test` offers five user-supplied prereleases under one host entry. The existing 1.13 test8 REST remains its default in the host, the Payload Manager catalog and the offline cache. All five versions are selectable in the host's payload settings. This payload is not included in the default Quick Launch sequence.
 
 The two 1.15 uploads also have separately named entries in the flat Payload Manager catalog through `catalogVersions`. Those entries point to their exact binaries and checksums; they do not change the grouped host entry or its default. Only maintained default versions are included in the host's offline cache, so selecting either 1.15 upload can require internet.
 
@@ -111,7 +111,7 @@ The payload-wide `4.` filter comes from the user's report about 1.13 test6 on 4.
 
 `kstuff-ng` imports only `kstuff.elf` from [EchoStretch/kstuff-ng](https://github.com/EchoStretch/kstuff-ng/releases), initially version 1.02. The release calls it Beta even though GitHub sets `prerelease: false`; the host title retains that warning. The source detects an already loaded kstuff, so use one kstuff variant per session rather than stacking variants. The source contains 14.xx tables, but this entry stops at the release-declared 13.60 upper bound.
 
-Both GitHub entries retain one release (`maxVersions: 1`) and follow future matching releases that GitHub does not mark as prereleases (`includePrereleases: false`). They do not import every older release or remain permanently pinned to the initial version. The existing Quick Launch sequence and `kstuff-fpkg-test` default are unchanged. Both projects publish GPL-3.0 licenses; retain their upstream source and license links.
+Both GitHub entries retain one release (`maxVersions: 1`) and follow future matching releases that GitHub does not mark as prereleases (`includePrereleases: false`). They do not import every older release or remain permanently pinned to the initial version. The `kstuff-fpkg-test` default is unchanged. Quick Launch now defaults to kstuff-ng followed by ShadowMountPlus; existing saved sequences stay intact. Both projects publish GPL-3.0 licenses; retain their upstream source and license links.
 
 The initial release assets publish these SHA-256 digests:
 
@@ -124,7 +124,7 @@ The initial release assets publish these SHA-256 digests:
 
 `vice-suite` tracks stable releases from [voidgrain/vice-suite](https://github.com/voidgrain/vice-suite), retaining the latest version. Its first imported release is v1.4.1. The selected `ViceSuiteAutoLoader.elf` is the upstream-recommended resident loader; the one-shot `ViceSuiteLoader.elf` and raw embedded `vice_suite.elf` are explicitly excluded, including from the updater's fallback selection. The raw menu is already embedded in the loader. The host, Payload Manager catalog and default offline cache include the auto-loader.
 
-Vice Suite is first in the maintained GTA group, immediately before PS5 MVFG, GTA VI FPS Unlocker, VI-Patch and LeonidaLoader. This places it fourth in the default payload list. Existing saved custom orders still take precedence; Settings → Reset payload order restores the maintained placement. Quick Launch defaults are unchanged.
+Vice Suite is first in the maintained GTA group, immediately before PS5 MVFG, GTA VI FPS Unlocker, VI-Patch and LeonidaLoader. This places it fourth in the default payload list. Existing saved custom orders still take precedence; Settings → Reset payload order restores the maintained placement. This payload is not included in the default Quick Launch sequence.
 
 The v1.4.1 ELF is 756,264 bytes, SHA-256 `6cb56b92cd48b50eabdf87486fd0a4b5f9bca982846aaeed2f7952d7f910c85a`, matching GitHub's asset digest. It is distributed unchanged. Vice Suite is by [voidgrain](https://github.com/voidgrain/vice-suite), built on [XeMo's basic-menu-src](https://github.com/insertwhatever/basic-menu-src). Its [CC BY-NC-SA 4.0 license](https://github.com/voidgrain/vice-suite/blob/v1.4.1/LICENSE) and both attributions are retained alongside the binary in [LICENSE](../document/en/ps5/payloads/vice-suite/LICENSE) and [ATTRIBUTION.md](../document/en/ps5/payloads/vice-suite/ATTRIBUTION.md).
 
@@ -134,7 +134,7 @@ The release advertises `FW 4.xx–13.60+`; the README reports only FW 13.40 as l
 
 ## PS5 MVFG resident launcher
 
-`ps5-mvfg` tracks stable GitHub releases from [Swordpdf/ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg), retaining one version. The exact asset pattern selects `auto-mvfg120.elf`, the [v0.9 release's recommended launcher](https://github.com/Swordpdf/ps5-mvfg/releases/tag/v0.9) for both PS5 and PS5 Pro. It excludes the one-launch `mvfg120.elf`, diagnostic `fwprobe.elf`, obsolete base-console builds and ZIP fallback. The host, Payload Manager catalog and default-payload offline cache include the launcher. Quick Launch defaults are unchanged because this is an optional game-specific payload.
+`ps5-mvfg` tracks stable GitHub releases from [Swordpdf/ps5-mvfg](https://github.com/Swordpdf/ps5-mvfg), retaining one version. The exact asset pattern selects `auto-mvfg120.elf`, the [v0.9 release's recommended launcher](https://github.com/Swordpdf/ps5-mvfg/releases/tag/v0.9) for both PS5 and PS5 Pro. It excludes the one-launch `mvfg120.elf`, diagnostic `fwprobe.elf`, obsolete base-console builds and ZIP fallback. The host, Payload Manager catalog and default-payload offline cache include the launcher. This optional game-specific payload is not included in the default Quick Launch sequence.
 
 The v0.9 asset is 23,009,112 bytes, SHA-256 `b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e`, matching the release asset digest and published checksum. Upstream identifies the project as GPL-3.0-or-later and links its [license](https://github.com/Swordpdf/ps5-mvfg/blob/v0.9/LICENSE).
 
@@ -148,7 +148,7 @@ The payload applies its own game patches. Avoid overlapping frame-rate, render-r
 
 ## Uploaded LeonidaLoader builds
 
-`leonida-loader` distributes the exact `LeonidaLoader_v0.6.elf` from the user-supplied `LeonidaMenu_v0.6.zip` as a local `direct` source. Version 0.6 is the default in the host, Payload Manager catalog and default-payload offline cache. Version 0.5b remains selectable as a fallback. The existing `LeonidaLoader (Beta)` name and prerelease classification are retained conservatively; the archive does not declare the whole payload beta or stable. Keeping the catalog name also preserves Payload Manager's name-derived identity. The existing Quick Launch sequence is unchanged; users must load its debugger dependency first.
+`leonida-loader` distributes the exact `LeonidaLoader_v0.6.elf` from the user-supplied `LeonidaMenu_v0.6.zip` as a local `direct` source. Version 0.6 is the default in the host, Payload Manager catalog and default-payload offline cache. Version 0.5b remains selectable as a fallback. The existing `LeonidaLoader (Beta)` name and prerelease classification are retained conservatively; the archive does not declare the whole payload beta or stable. Keeping the catalog name also preserves Payload Manager's name-derived identity. This payload is not included in the default Quick Launch sequence; users must load its debugger dependency first.
 
 The v0.6 archive is 6,164,072 bytes, SHA-256 `b745d575967c32ce6d214258b2cbd7a92f124f19c54684495566b8fd801c4ba0`. Its ELF is 15,808,504 bytes, SHA-256 `c4024da2a8e6e1958fb61c83de31e1427ddce7d9740f81f20db515cd6a8dccf0`. The ELF header identifies an x86-64 FreeBSD PIE with debug information. Embedded strings distinguish `LEONIDA_VERSION=v0.6` from the loader banner `LeonidaLoader 1.9`; the catalog follows the uploaded menu version.
 

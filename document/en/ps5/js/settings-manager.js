@@ -19,7 +19,7 @@ let quickLaunchSettings = defaultQuickLaunchSettings();
 function defaultQuickLaunchSettings() {
     return {
         enabled: true,
-        payloadIds: ["kstuff-lite", "shadowmountplus", "cheatrunner"],
+        payloadIds: ["kstuff-ng", "shadowmountplus"],
         delayMs: 3000,
         useSelectedVersions: false
     };

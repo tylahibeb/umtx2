@@ -101,7 +101,7 @@ function boot(options = {}) {
     const context = {
         console: {error() {}, warn() {}, log() {}}, document, localStorage,
         payload_map: options.payloads || [payload('kstuff-lite'), payload('shadowmountplus'),
-            payload('cheatrunner'), payload('orbit-store')],
+            payload('cheatrunner'), payload('orbit-store'), payload('kstuff-ng')],
         fw_str: '4.03',
         setTimeout(fn, delay, ...args) {
             const id = ++timerId;
@@ -164,15 +164,15 @@ class SavedSettingsTests(unittest.TestCase):
         run_node(r"""
 const h = boot();
 assert.deepEqual(plain(h.api.getQuickLaunchSettings()), {
-    enabled:true, payloadIds:['kstuff-lite','shadowmountplus','cheatrunner'],
+    enabled:true, payloadIds:['kstuff-ng','shadowmountplus'],
     delayMs:3000, useSelectedVersions:false,
 });
 assert.equal(h.api.setPayloadOrder(['orbit-store','kstuff-lite','orbit-store','removed']), true);
-assert.deepEqual(plain(h.api.getPayloadOrder()), ['orbit-store','kstuff-lite','shadowmountplus','cheatrunner']);
+assert.deepEqual(plain(h.api.getPayloadOrder()), ['orbit-store','kstuff-lite','shadowmountplus','cheatrunner','kstuff-ng']);
 assert.deepEqual(plain(h.api.getOrderedPayloads()).map(p => p.id), plain(h.api.getPayloadOrder()));
 const updated = boot({storage:h.stored, payloads:[...h.api.payload_map, payload('new-payload')]});
 assert.deepEqual(plain(updated.api.getPayloadOrder()),
-    ['orbit-store','kstuff-lite','shadowmountplus','cheatrunner','new-payload']);
+    ['orbit-store','kstuff-lite','shadowmountplus','cheatrunner','kstuff-ng','new-payload']);
 assert.equal(updated.api.resetPayloadOrder(), true);
 assert.deepEqual(plain(updated.api.getPayloadOrder()), updated.api.payload_map.map(p => p.id));
 """)
@@ -189,7 +189,27 @@ const reload = boot({storage:h.stored});
 assert.deepEqual(plain(reload.api.getQuickLaunchSettings()), plain(h.api.getQuickLaunchSettings()));
 assert.equal(reload.api.resetQuickLaunchSettings(), true);
 assert.deepEqual(plain(reload.api.getQuickLaunchSettings().payloadIds),
-    ['kstuff-lite','shadowmountplus','cheatrunner']);
+    ['kstuff-ng','shadowmountplus']);
+""")
+
+    def test_explicitly_saved_old_sequence_is_preserved_until_reset(self):
+        run_node(r"""
+const saved = {
+    enabled:true, payloadIds:['kstuff-lite','shadowmountplus','cheatrunner'],
+    delayMs:3000, useSelectedVersions:false,
+};
+const serialized = JSON.stringify(saved);
+const h = boot({storage:{quick_launch:serialized}});
+assert.deepEqual(plain(h.api.getQuickLaunchSettings()), saved);
+assert.equal(h.stored.quick_launch, serialized, 'Loading must not migrate a saved sequence');
+const reloaded = boot({storage:h.stored});
+assert.deepEqual(plain(reloaded.api.getQuickLaunchSettings()), saved);
+assert.equal(reloaded.api.resetQuickLaunchSettings(), true);
+assert.deepEqual(plain(reloaded.api.getQuickLaunchSettings()), {
+    enabled:true, payloadIds:['kstuff-ng','shadowmountplus'],
+    delayMs:3000, useSelectedVersions:false,
+});
+assert.equal(reloaded.stored.quick_launch, undefined);
 """)
 
     def test_malformed_storage_is_isolated_from_valid_settings(self):
@@ -230,6 +250,31 @@ assert.deepEqual(plain(blocked.api.getQuickLaunchSettings()), before);
 
 
 class QuickLaunchTests(unittest.TestCase):
+    def test_default_launch_sends_only_kstuff_ng_then_shadowmount_after_three_seconds(self):
+        run_node(r"""
+const h = boot();
+h.api.setSelectedVersion('kstuff-ng','1.0');
+h.api.setSelectedVersion('shadowmountplus','1.0');
+let completed;
+assert.equal(h.api.startQuickLaunch(success => completed = success), true);
+assert.deepEqual(h.dispatched.map(request => request.id), ['kstuff-ng']);
+assert.equal(h.dispatched[0].version, '2.0', 'Default launch ignores selected-version overrides');
+h.advance(60000);
+assert.equal(h.dispatched.length, 1, 'Wait for the first send to complete before the delay');
+h.complete(h.dispatched[0]);
+h.advance(2999);
+assert.equal(h.dispatched.length, 1);
+h.advance(1);
+assert.deepEqual(h.dispatched.map(request => request.id), ['kstuff-ng','shadowmountplus']);
+assert.equal(h.dispatched[1].version, '2.0');
+assert.equal(completed, undefined);
+h.complete(h.dispatched[1]);
+assert.equal(completed, true);
+assert(!h.api.quickLaunchInProgress);
+h.advance(60000);
+assert.equal(h.dispatched.length, 2, 'The default sequence must not send CheatRunner or another payload');
+""")
+
     def test_payload_grid_and_subtitle_follow_saved_order_and_choices(self):
         run_node(r"""
 const h = boot();
@@ -238,7 +283,7 @@ configure(h, {payloadIds:['orbit-store','kstuff-lite']});
 h.api.populatePayloadsPage(false);
 const cards = h.grid.children.filter(child => child.getAttribute('data-active-filepath'));
 assert.deepEqual(cards.map(card => card.getAttribute('data-active-filepath').split('/')[1]),
-    ['orbit-store','cheatrunner','kstuff-lite','shadowmountplus']);
+    ['orbit-store','cheatrunner','kstuff-lite','shadowmountplus','kstuff-ng']);
 assert.match(h.grid.querySelector('.quick-launch-subtitle').textContent, /orbit-store.*kstuff-lite/);
 configure(h, {enabled:false}); h.api.populatePayloadsPage(false);
 assert.equal(h.grid.querySelector('.quick-launch-btn'), null);
