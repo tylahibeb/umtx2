@@ -129,6 +129,26 @@ payloads:
       type: "GPL-3.0"
       url: "https://github.com/notmaj0r/CheatRunner/blob/main/LICENSE"
 
+  # --- Vice Suite: Resident GTA VI story-mode menu, first in the GTA group ---
+  - id: vice-suite
+    displayTitle: Vice Suite
+    description: Offline GTA VI story-mode menu for PPSA38500 v01.002.001. Load before the game with etaHEN and matching ps5debug-NG on port 744. Stay signed out of PSN; avoid overlapping menus or game patches. Open with R3 + D-Pad Right.
+    authors:
+      - voidgrain
+      - insertwhatever
+    projectUrl: https://github.com/voidgrain/vice-suite
+    sourceType: github-release
+    sourceRepo: voidgrain/vice-suite
+    sourcePattern: ViceSuiteAutoLoader.elf
+    sourceExcludePatterns: ["ViceSuiteLoader.elf", "vice_suite.elf", "*.zip"]
+    includePrereleases: false
+    maxVersions: 1
+    toPort: 9021
+    supportedFirmwares: ["4.", "5.", "6.", "7.", "8.", "9.", "10.", "11.", "12.", "13."]
+    license:
+      type: CC-BY-NC-SA-4.0
+      url: https://github.com/voidgrain/vice-suite/blob/v1.4.1/LICENSE
+
   # --- PS5 MVFG: Recommended resident frame-generation launcher ---
   - id: ps5-mvfg
     displayTitle: PS5 MVFG

@@ -1,0 +1,53 @@
+{
+  "id": "vice-suite",
+  "displayTitle": "Vice Suite",
+  "description": "Offline GTA VI story-mode menu for PPSA38500 v01.002.001. Load before the game with etaHEN and matching ps5debug-NG on port 744. Stay signed out of PSN; avoid overlapping menus or game patches. Open with R3 + D-Pad Right.",
+  "authors": [
+    "voidgrain",
+    "insertwhatever"
+  ],
+  "projectUrl": "https://github.com/voidgrain/vice-suite",
+  "sourceRepo": "voidgrain/vice-suite",
+  "toPort": 9021,
+  "license": {
+    "type": "CC-BY-NC-SA-4.0",
+    "url": "https://github.com/voidgrain/vice-suite/blob/v1.4.1/LICENSE"
+  },
+  "supportedFirmwares": [
+    "4.",
+    "5.",
+    "6.",
+    "7.",
+    "8.",
+    "9.",
+    "10.",
+    "11.",
+    "12.",
+    "13."
+  ],
+  "versions": [
+    {
+      "version": "1.4.1",
+      "fileName": "ViceSuiteAutoLoader.elf",
+      "filePath": "payloads/vice-suite/1.4.1/ViceSuiteAutoLoader.elf",
+      "downloadUrl": "https://github.com/voidgrain/vice-suite/releases/download/v1.4.1/ViceSuiteAutoLoader.elf",
+      "hash": "6cb56b92cd48b50eabdf87486fd0a4b5f9bca982846aaeed2f7952d7f910c85a",
+      "fileSize": 756264,
+      "releaseDate": "2026-12-01",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "A focused reliability update removing hardcoded firmware assumptions and startup race conditions so Vice Suite attaches cleanly across PS5 firmwares (**FW 4.xx\u201313.60+**) and **PS5 / PS5 Pro** consoles.",
+        "**Live Display Buffer & Video Handle Discovery:** Replaced hardcoded FW 13.40 direct-memory addresses (`0x1055C20000` / `0x1057C00000`) and video handle with dynamic discovery straight from GTA VI's live `eboot.bin` `SceVideoOut` globals (`0xE3BD530`, `0xE3BEE20`, `0xE7BBAC4`) merged with `sceVideoOutRegisterBuffers2` hooks, plus dynamic swapchain refresh and multi-buffer (up to 8) support.",
+        "**Lazy-PLT Startup Race Fixed:** Both `ViceSuiteAutoLoader.elf` and `ViceSuiteLoader.elf` now wait until `GOT_scePadReadState` resolves externally outside `eboot.bin` before injecting, with bounded retries in `pad_bootstrap` and `AudioOut` initialization.",
+        "**Explicit Loader `.bss` Initialization:** `LoaderMain` explicitly zeroes loader state at entry for payload loaders (`elfldr`/`etaHEN`) that map segments without zeroing `.bss`.",
+        "**RELRO & Multi-Firmware Hardening:**",
+        "Removed `< 4 GB` GOT/eboot address limits, added on-demand lazy GOT re-binding, and validated `mmap` return pointers.",
+        "Added RELRO fallbacks (`GotHook` falls back to the `PatchMailbox` / `ps5debug` kernel write if `sceKernelMprotect` on `.got` is blocked, and `pad_bootstrap` checks write permissions before touching `.got`).",
+        "Relaxed exact `ImageSize` checks with contiguous unnamed `.bss` support while preserving multi-pointer `CheatTable` validation for `PPSA38500 01.002.001`.",
+        "Accepted `isDirectMemory` / `isMapped` alongside `isCommitted` in `sceKernelVirtualQuery` checks, broadened `libkernel` + 4-variant syscall stub matching, and guarded stale daemon PID replacement after reboot.",
+        "Jailbroken PS5 / PS5 Pro (**FW 4.xx\u201313.60+** with a matching `ps5debug-NG` build on port `744`)"
+      ]
+    }
+  ]
+}
