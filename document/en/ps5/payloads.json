@@ -66,12 +66,12 @@
     },
     {
       "name": "GTA VI FPS Unlocker",
-      "filename": "ViceTuner_v2.2.0.elf",
-      "url": "https://github.com/HSgod/ps5-fpsunlocker-gta6/releases/download/v2.2.0/ViceTuner_v2.2.0.elf",
+      "filename": "ViceTuner_v2.3.0.elf",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.0/ViceTuner_v2.3.0.elf",
       "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "category": "Game",
-      "checksum": "8a3ddf04cc24740feee3da2be12aae299b74ce308fcb3d97ab1fde409b9d9b46"
+      "checksum": "61e41f3c9a4f1509611fc8e367fc96123b9d77dabb429dfbd9eb797cefe7ac63"
     },
     {
       "name": "VI-Patch",
@@ -93,12 +93,12 @@
     },
     {
       "name": "HearBridge PS5",
-      "filename": "HearBridge-1.4.4.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.4/HearBridge-1.4.4.elf",
+      "filename": "HearBridge-1.4.6.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.6/HearBridge-1.4.6.elf",
       "description": "Bluetooth game and system audio for A2DP SBC headsets using the console Bluetooth. Control WebUI on port 8090.",
-      "version": "1.4.4",
+      "version": "1.4.6",
       "category": "Uncategorized",
-      "checksum": "25ae2e73a2ec0627c4d45f61a5f7c420fe688cbb4a7de2cf4167764d95d0f3d8"
+      "checksum": "8b10ac0826037d8f68ec4fca3cb7fdaec63a5c4689bf2897dbc6185b50007e16"
     },
     {
       "name": "kstuff-lite (drakmor fork)",

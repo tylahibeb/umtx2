@@ -15,6 +15,40 @@
   "supportedFirmwares": [],
   "versions": [
     {
+      "version": "1.4.6",
+      "fileName": "HearBridge-1.4.6.elf",
+      "filePath": "payloads/hearbridge/1.4.6/HearBridge-1.4.6.elf",
+      "downloadUrl": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.6/HearBridge-1.4.6.elf",
+      "hash": "8b10ac0826037d8f68ec4fca3cb7fdaec63a5c4689bf2897dbc6185b50007e16",
+      "fileSize": 1092496,
+      "releaseDate": "2026-12-11",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Faster headset reconnect: keep clock offset between links, start outbound authentication after 0.1 s, and shorten background page waits",
+        "More reliable adapter switching: close AVDTP and turn off scans on the old USB dongle first, give the headset time to settle, and grant authentication its own 10 s window after ACL comes up",
+        "Web UI layout fixes for TV and phone, live volume and EQ sliders without snap-back (#52)",
+        "Snappier web UI: TCP_NODELAY on the HTTP server, less background polling, single-request volume drags, and instant button feedback"
+      ]
+    },
+    {
+      "version": "1.4.5",
+      "fileName": "HearBridge-1.4.5.elf",
+      "filePath": "payloads/hearbridge/1.4.5/HearBridge-1.4.5.elf",
+      "downloadUrl": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.4.5/HearBridge-1.4.5.elf",
+      "hash": "b27618d078207db57d6187261184453da0228079158db1081e97ee1404e01fb6",
+      "fileSize": 1075984,
+      "releaseDate": "2026-12-11",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "Defer log rotation while streaming to prevent audio stalls (#64)",
+        "Rename saved Bluetooth devices from the web UI (#65)",
+        "Auto-reconnect to the last headset on startup when using a USB Bluetooth adapter (#66)",
+        "Thanks to @nicolasjweber for these contributions."
+      ]
+    },
+    {
       "version": "1.4.4",
       "fileName": "HearBridge-1.4.4.elf",
       "filePath": "payloads/hearbridge/1.4.4/HearBridge-1.4.4.elf",
@@ -22,7 +56,7 @@
       "hash": "25ae2e73a2ec0627c4d45f61a5f7c420fe688cbb4a7de2cf4167764d95d0f3d8",
       "fileSize": 1059296,
       "releaseDate": "2026-12-06",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Other pkg icons no longer reset on every start (#18)",
