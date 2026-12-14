@@ -15,26 +15,24 @@
   "supportedFirmwares": [],
   "versions": [
     {
-      "version": "0.8.2",
+      "version": "0.8.6",
       "fileName": "GTM_Loader.elf",
-      "filePath": "payloads/grand-theft-menu/0.8.2/GTM_Loader.elf",
-      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.2/GTM_Loader.elf",
-      "hash": "67807b875880bd1415f8b3d2b3d2077622d975387ff0f7041b31c74ebb101046",
-      "fileSize": 25893112,
-      "releaseDate": "2026-12-13",
+      "filePath": "payloads/grand-theft-menu/0.8.6/GTM_Loader.elf",
+      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.6/GTM_Loader.elf",
+      "hash": "94c59ed7c562acf9b0fcb337ff00677ed5ba90200eb0346d7b8273cfa67c0f33",
+      "fileSize": 29153528,
+      "releaseDate": "2026-12-14",
       "isDefault": true,
       "isPreRelease": false,
       "changelog": [
-        "Adds police work, arrests and backup in Story Mode.",
-        "Adds 22 police and service vehicles to the vehicle spawner.",
-        "Adds shoulder switching on foot. The camera may stutter while walking.",
-        "Adds Simplified Chinese to the menu languages.",
-        "Bodyguards can fight several enemies and focus on a selected target.",
-        "Removes Soft swap (story) because it could crash the game.",
-        "Opening the menu no longer triggers slow motion or taking cover.",
-        "Super jump now reaches 130 m.",
-        "Fixes the vehicle menu when playing as another model.",
-        "Addresses a possible phone crash when playing as another model."
+        "**PC: money works again, new installer**",
+        "\ud83d\udc1b **Money**: every money button answered *The game refused it* in v0.8.5. Wallet, bank, stash and *Open bank account* work again (checked in the game with LarpCity).",
+        "\ud83d\udd27 **Bank**: once the checking account has reached the game's limit for your story progress, the money goes into the savings account. The bank balance counts both.",
+        "\u2728 **New installer**: start screen, it also searches subfolders for your runner, and it asks whether to keep a backup of the files it replaces.",
+        "The PS5 files are the same as in v0.8.5. Everything new in [v0.8.5](https://github.com/APOTHEKKER/GrandTheftMenu/releases/tag/v0.8.5) applies.",
+        "PS5: *Bank +\u2026* may answer *The game refused it* once the checking account is full. The change for this is not in the PS5 files yet.",
+        "Please [report](https://github.com/APOTHEKKER/GrandTheftMenu/issues) anything odd.",
+        "[PC installation guide](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/docs/PC.md) \u00b7 [PS5 installation guide](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/docs/INSTALLATION.md) \u00b7 [Full changelog](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/CHANGELOG.md)"
       ]
     }
   ]

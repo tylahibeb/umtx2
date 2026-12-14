@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.3.2",
+      "fileName": "ViceTuner_v2.3.2.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.3.2/ViceTuner_v2.3.2.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf",
+      "hash": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4",
+      "fileSize": 491760,
+      "releaseDate": "2026-12-14",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**True Frame `N-1` Depth History (`prev_depth`):** Added a lightweight `1/32`-res FP32 depth history buffer (`34 KB` L2 ping-pong) to block silhouette ghosting when characters/hair move across disoccluded backgrounds.",
+        "**Cleaner Anti-Ghosting & Zero Speckles:** Added selective `3\u00d73` foreground motion-vector dilation, motion-adaptive foreground color thresholds, and two-sided `Guard A` velocity consistency checks on both `q_curr` and `q_prev` \u2014 eliminating random speckle dots during pans.",
+        "**Fast-Motion 1-Tap Bypass:** Automatically skips extra bilinear taps during rapid camera pans (`>= 16 px/frame`), cutting fast-pan VRAM bandwidth by ~50% for steadier GPU frame pacing.",
+        "**Motion-Aware RIS-Style RCAS:** Upgraded PS5 GPU RCAS sharpening with a noise floor, halo ceiling, and motion-aware clarity (sharp on stable details, softer on fast-moving edges).",
+        "**Uniform RCAS & Depth FX in Smooth 2\u00d7:** `fg_sharpness` and `fg_depth_fx` now apply consistently to **both real and generated frames** in Smooth 2\u00d7 (zero sharpness/DoF flicker between frames; `0.000 ms` GPU cost when OFF).",
+        "**30 \u2192 60 & Smooth 3\u00d7 Pacing:** Enabled proper half-frame pacing for **30 \u2192 60 FPS** in Smooth mode and improved **Smooth 3\u00d7** texture stability & VBlank lead margin *(**Smooth 2\u00d7 at 40 \u2192 80 FPS** remains the recommended sweet spot on 120 Hz VRR displays)*.",
+        "---",
+        "**Slow-Pan FG Jitter (#96):** Restored global static threshold and top/bottom HUD band protection to eliminate slow camera-pan jitter.",
+        "**VI-Patch / `ps-patch-system` Compatibility (#97):** Added ownership tracking for Anti-Downgrade patches (`sky_fix`, `lod_lock`, `quality_lock`) so ViceTuner never overwrites external patches (such as *\"No Dark Edges\"*) when its own toggles are OFF.",
+        "**DRS White RT Artifact Dots:** Rounded dynamic resolution width to `mod-64` (ensuring both width and height stay divisible by 4) and sped up DRS spike step-down when `drs=40` drops resolution."
+      ]
+    },
+    {
       "version": "2.3.1",
       "fileName": "ViceTuner_v2.3.1.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.3.1/ViceTuner_v2.3.1.elf",
@@ -21,7 +44,7 @@
       "hash": "3d420197ae7cfdf60c49d12a2f5cd4dc2b1d72d5d42f8cc8d4b0e70d86f78c3f",
       "fileSize": 491632,
       "releaseDate": "2026-12-13",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Fixed Smooth 2x Jitter & Ghosting on 60 Hz & 120 Hz (#90, #91):**",

@@ -58,11 +58,11 @@
     {
       "name": "GrandTheftMenu",
       "filename": "GTM_Loader.elf",
-      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.2/GTM_Loader.elf",
+      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.6/GTM_Loader.elf",
       "description": "GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.",
-      "version": "0.8.2",
+      "version": "0.8.6",
       "category": "Game",
-      "checksum": "67807b875880bd1415f8b3d2b3d2077622d975387ff0f7041b31c74ebb101046"
+      "checksum": "94c59ed7c562acf9b0fcb337ff00677ed5ba90200eb0346d7b8273cfa67c0f33"
     },
     {
       "name": "PS5 MVFG",
@@ -75,12 +75,12 @@
     },
     {
       "name": "GTA VI FPS Unlocker",
-      "filename": "ViceTuner_v2.3.1.elf",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.1/ViceTuner_v2.3.1.elf",
+      "filename": "ViceTuner_v2.3.2.elf",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.3.2/ViceTuner_v2.3.2.elf",
       "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "category": "Game",
-      "checksum": "3d420197ae7cfdf60c49d12a2f5cd4dc2b1d72d5d42f8cc8d4b0e70d86f78c3f"
+      "checksum": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4"
     },
     {
       "name": "VI-Patch",
