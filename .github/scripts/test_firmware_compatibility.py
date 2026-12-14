@@ -120,12 +120,15 @@ class ReleaseSelectionTests(unittest.TestCase):
         self.releases = Mock()
         self.details = Mock()
         self.process = Mock(side_effect=self.make_version)
+        self.extract_zip = Mock(side_effect=AssertionError("Unexpected ZIP download"))
         self.helpers = load_updater_functions(
             ["update_payload_from_github_release", "match_asset", "match_zip_asset",
-             "_finalize_versions", "get_max_versions", "retain_latest_versions"],
+             "github_asset_allowed", "_finalize_versions", "get_max_versions",
+             "retain_latest_versions"],
             {"get_github_releases": self.releases,
              "get_release_details": self.details,
              "_process_release_version": self.process,
+             "download_and_extract_zip_asset": self.extract_zip,
              "MAX_VERSIONS_PER_PAYLOAD": 999,
              "PAYLOADS_DIR": self.root},
         )
@@ -193,6 +196,82 @@ class ReleaseSelectionTests(unittest.TestCase):
         self.assertEqual([v["version"] for v in result], ["2-test", "1"])
         self.assertTrue(result[0]["isDefault"])
         self.assertTrue(result[0]["isPreRelease"])
+
+    def test_pattern_only_selects_full_case_sensitive_filename(self):
+        self.releases.return_value = [{"tagName": "v1", "isPrerelease": False}]
+        self.details.return_value = self.release_details("GTM_Loader.elf")
+        self.details.return_value["assets"][:0] = [
+            {"name": name, "url": "https://example.com/" + name}
+            for name in ["GTM_Loader.elf.bak.elf", "gtm_loader.elf", "GTM.elf"]
+        ]
+        config = dict(self.config, sourcePattern="GTM_Loader.elf", sourcePatternOnly=True)
+        result = self.update(config, {"versions": []})
+        self.assertEqual([v["fileName"] for v in result], ["GTM_Loader.elf"])
+        self.assertEqual(self.process.call_count, 1)
+        self.assertEqual(self.process.call_args.args[3], "https://example.com/GTM_Loader.elf")
+        self.extract_zip.assert_not_called()
+
+    def test_pattern_only_rejects_binary_and_zip_fallbacks(self):
+        self.releases.return_value = [{"tagName": "v1", "isPrerelease": False}]
+        config = dict(self.config, sourcePattern="GTM_Loader.elf", sourcePatternOnly=True)
+        for filename in ("GTM.elf", "GTM_Loader.elf.bak.elf", "gtm_loader.elf", "GTM_PS5.zip"):
+            with self.subTest(filename=filename):
+                self.process.reset_mock()
+                self.details.return_value = self.release_details(filename)
+                self.assertEqual(self.update(config, {"versions": []}), [])
+                self.assertFalse(any(call.args[2] for call in self.process.call_args_list),
+                                 "A mismatched asset must never be passed for download")
+                self.extract_zip.assert_not_called()
+
+    def test_pattern_only_retention_skips_pc_only_release_then_stops(self):
+        self.releases.return_value = [
+            {"tagName": "v0.8.0", "publishedAt": "2026-10-01", "isPrerelease": False},
+            {"tagName": "v0.9-beta", "publishedAt": "2026-10-05", "isPrerelease": True},
+            {"tagName": "v0.8.2", "publishedAt": "2026-10-03", "isPrerelease": False},
+            {"tagName": "v0.8.3-PC", "publishedAt": "2026-10-04", "isPrerelease": False},
+        ]
+        releases = {
+            "v0.8.3-PC": self.release_details("GTM_PC.zip", "2026-10-04"),
+            "v0.8.2": self.release_details("GTM_Loader.elf", "2026-10-03"),
+        }
+        self.details.side_effect = lambda repo, tag: releases[tag]
+        config = dict(self.config, sourcePattern="GTM_Loader.elf", sourcePatternOnly=True,
+                      includePrereleases=False, maxVersions=1)
+        result = self.update(config, {"versions": []})
+        self.assertEqual([call.args[1] for call in self.details.call_args_list],
+                         ["v0.8.3-PC", "v0.8.2"])
+        self.assertEqual([v["version"] for v in result], ["0.8.2"])
+        self.assertTrue(result[0]["isDefault"])
+        downloaded = [call for call in self.process.call_args_list if call.args[2]]
+        self.assertEqual([(call.args[1], call.args[2]) for call in downloaded],
+                         [("0.8.2", "GTM_Loader.elf")])
+        self.extract_zip.assert_not_called()
+
+    def test_pattern_only_preserves_valid_loader_when_no_release_matches(self):
+        self.releases.return_value = [{"tagName": "v2", "isPrerelease": False}]
+        self.details.return_value = self.release_details("GTM.elf")
+        existing = [
+            {"version": "1", "fileName": "GTM_Loader.elf", "releaseDate": "2026-10-01"},
+            {"version": "2", "fileName": "GTM.elf", "releaseDate": "2026-10-02"},
+        ]
+        for version in existing:
+            directory = self.root / "payload" / version["version"]
+            directory.mkdir(parents=True)
+            (directory / version["fileName"]).write_bytes(b"local test fixture")
+        config = dict(self.config, sourcePattern="GTM_Loader.elf", sourcePatternOnly=True,
+                      maxVersions=1)
+        result = self.update(config, {"versions": existing})
+        self.assertEqual([(v["version"], v["fileName"]) for v in result],
+                         [("1", "GTM_Loader.elf")])
+        self.assertTrue(result[0]["isDefault"])
+        self.assertFalse(any(call.args[2] for call in self.process.call_args_list))
+        self.extract_zip.assert_not_called()
+
+    def test_pattern_only_is_opt_in(self):
+        self.releases.return_value = [{"tagName": "v1", "isPrerelease": False}]
+        self.details.return_value = self.release_details("other.elf")
+        result = self.update(self.config, {"versions": []})
+        self.assertEqual([v["fileName"] for v in result], ["other.elf"])
 
     def test_stable_fallback_gets_default_after_beta_is_removed(self):
         self.releases.return_value = []

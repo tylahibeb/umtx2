@@ -56,6 +56,15 @@
       "checksum": "6cb56b92cd48b50eabdf87486fd0a4b5f9bca982846aaeed2f7952d7f910c85a"
     },
     {
+      "name": "GrandTheftMenu",
+      "filename": "GTM_Loader.elf",
+      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.2/GTM_Loader.elf",
+      "description": "GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.",
+      "version": "0.8.2",
+      "category": "Game",
+      "checksum": "67807b875880bd1415f8b3d2b3d2077622d975387ff0f7041b31c74ebb101046"
+    },
+    {
       "name": "PS5 MVFG",
       "filename": "auto-mvfg120.elf",
       "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",

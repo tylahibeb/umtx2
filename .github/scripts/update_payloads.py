@@ -795,6 +795,17 @@ def prune_payload_versions(payload_config: Dict, versions: List[Dict]):
             shutil.rmtree(directory)
 
 
+def github_asset_allowed(payload_config: Dict, name: str) -> bool:
+    """Apply the same filename policy to new assets and retained local versions."""
+    if any(fnmatch.fnmatchcase(name, p) for p in payload_config.get('sourceExcludePatterns', [])):
+        return False
+    if payload_config.get('sourcePatternOnly'):
+        return name.lower().endswith(('.elf', '.bin')) and fnmatch.fnmatchcase(
+            name, payload_config.get('sourcePattern', '*.elf')
+        )
+    return True
+
+
 def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> List[Dict]:
     """Update payload from GitHub releases using a two-step approach.
     
@@ -805,14 +816,13 @@ def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> 
     """
     repo = payload_config['sourceRepo']
     pattern = payload_config.get('sourcePattern', '*.elf')
+    pattern_only = payload_config.get('sourcePatternOnly', False)
     payload_id = payload_config['id']
     max_versions = get_max_versions(payload_config)
 
-    existing_versions = {v['version']: v for v in metadata.get('versions', [])}
-    excluded = payload_config.get('sourceExcludePatterns', [])
     existing_versions = {
-        version: data for version, data in existing_versions.items()
-        if not any(fnmatch.fnmatchcase(data.get('fileName', ''), p) for p in excluded)
+        v['version']: v for v in metadata.get('versions', [])
+        if github_asset_allowed(payload_config, v.get('fileName', ''))
     }
 
     # Step 1: Filter release policy before limiting downloads. Publication time,
@@ -826,7 +836,8 @@ def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> 
         }
     if not releases:
         print(f"  No releases found for {repo}, using existing metadata...")
-        if not payload_config.get('includePrereleases', True) or excluded:
+        if (not payload_config.get('includePrereleases', True)
+                or payload_config.get('sourceExcludePatterns') or pattern_only):
             # A removed beta/test build may have been the previous default.
             return retain_latest_versions(payload_config, _finalize_versions(
                 payload_id, list(existing_versions.values()), {}, source_name="local metadata"
@@ -835,10 +846,14 @@ def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> 
 
     if max_versions is not None:
         releases = sorted(releases, key=lambda release: release.get('publishedAt', ''), reverse=True)
-        releases = releases[:max_versions]
+        if not pattern_only:
+            releases = releases[:max_versions]
 
     versions = []
     for release in releases[:MAX_VERSIONS_PER_PAYLOAD]:
+        # Mixed-platform repos can publish newer releases with no matching console asset.
+        if max_versions is not None and len(versions) >= max_versions:
+            break
         tag = release.get('tagName', '')
         version = tag.lstrip('v')
         is_prerelease = release.get('isPrerelease', False)
@@ -857,11 +872,9 @@ def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> 
 
         body = details.get('body', '')
         published_at = details.get('publishedAt', '')
-        assets = details.get('assets', [])
-        excluded = payload_config.get('sourceExcludePatterns', [])
         assets = [
-            asset for asset in assets
-            if not any(fnmatch.fnmatchcase(asset.get('name', ''), pattern) for pattern in excluded)
+            asset for asset in details.get('assets', [])
+            if github_asset_allowed(payload_config, asset.get('name', ''))
         ]
 
         if not assets:
@@ -874,7 +887,8 @@ def update_payload_from_github_release(payload_config: Dict, metadata: Dict) -> 
                 versions.append(ver)
             continue
 
-        matched = match_asset(assets, pattern)
+        # Strict matches were already filtered above. Never substitute a different ELF or ZIP.
+        matched = assets[0] if pattern_only else match_asset(assets, pattern)
         if not matched:
             # Fallback: try ZIP extraction
             zip_asset = match_zip_asset(assets)
@@ -1616,12 +1630,10 @@ def main(compatibility_only: bool = False):
             versions = [
                 version for version in metadata.get('versions', [])
                 if (payload.get('includePrereleases', True) or not version.get('isPreRelease'))
-                and not any(
-                    fnmatch.fnmatchcase(version.get('fileName', ''), pattern)
-                    for pattern in payload.get('sourceExcludePatterns', [])
-                )
+                and github_asset_allowed(payload, version.get('fileName', ''))
             ]
-            if not payload.get('includePrereleases', True) or payload.get('sourceExcludePatterns'):
+            if (not payload.get('includePrereleases', True) or payload.get('sourceExcludePatterns')
+                    or payload.get('sourcePatternOnly')):
                 versions = _finalize_versions(payload_id, versions, {}, source_name="local metadata")
 
         # Apply retention after every fallback too, so a failed fetch cannot

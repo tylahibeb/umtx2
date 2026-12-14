@@ -1,0 +1,41 @@
+{
+  "id": "grand-theft-menu",
+  "displayTitle": "GrandTheftMenu",
+  "description": "GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.",
+  "authors": [
+    "APOTHEKKER"
+  ],
+  "projectUrl": "https://github.com/APOTHEKKER/GrandTheftMenu",
+  "sourceRepo": "APOTHEKKER/GrandTheftMenu",
+  "toPort": 9021,
+  "license": {
+    "type": "Unknown",
+    "url": ""
+  },
+  "supportedFirmwares": [],
+  "versions": [
+    {
+      "version": "0.8.2",
+      "fileName": "GTM_Loader.elf",
+      "filePath": "payloads/grand-theft-menu/0.8.2/GTM_Loader.elf",
+      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.2/GTM_Loader.elf",
+      "hash": "67807b875880bd1415f8b3d2b3d2077622d975387ff0f7041b31c74ebb101046",
+      "fileSize": 25893112,
+      "releaseDate": "2026-12-13",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Adds police work, arrests and backup in Story Mode.",
+        "Adds 22 police and service vehicles to the vehicle spawner.",
+        "Adds shoulder switching on foot. The camera may stutter while walking.",
+        "Adds Simplified Chinese to the menu languages.",
+        "Bodyguards can fight several enemies and focus on a selected target.",
+        "Removes Soft swap (story) because it could crash the game.",
+        "Opening the menu no longer triggers slow motion or taking cover.",
+        "Super jump now reaches 130 m.",
+        "Fixes the vehicle menu when playing as another model.",
+        "Addresses a possible phone crash when playing as another model."
+      ]
+    }
+  ]
+}

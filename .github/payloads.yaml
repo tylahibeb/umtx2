@@ -14,6 +14,8 @@
 #   sourceType:        'github-release' | 'direct' | 'custom'
 #   sourceRepo:        GitHub repo in 'owner/name' format (empty for custom)
 #   sourcePattern:     Glob pattern to match release asset name (e.g., 'payload*.elf')
+#   sourcePatternOnly: GitHub only. Require a full, case-sensitive .elf/.bin glob match.
+#                      Skip releases without a match before applying maxVersions.
 #   sourceExcludePatterns: Optional GitHub asset globs to exclude test/firmware-specific variants.
 #   includePrereleases: Optional GitHub release policy (default true); false keeps stable releases only.
 #   maxVersions:       Optional positive retention limit; removes older metadata and binaries.
@@ -148,6 +150,25 @@ payloads:
     license:
       type: CC-BY-NC-SA-4.0
       url: https://github.com/voidgrain/vice-suite/blob/v1.4.1/LICENSE
+
+  # --- GrandTheftMenu: PS5 loader with ViceTuner, distinct from the menu-only ELF and PC builds ---
+  - id: grand-theft-menu
+    displayTitle: GrandTheftMenu
+    description: GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.
+    authors:
+      - APOTHEKKER
+    projectUrl: https://github.com/APOTHEKKER/GrandTheftMenu
+    sourceType: github-release
+    sourceRepo: APOTHEKKER/GrandTheftMenu
+    sourcePattern: GTM_Loader.elf
+    sourcePatternOnly: true
+    includePrereleases: false
+    maxVersions: 1
+    toPort: 9021
+    supportedFirmwares: []
+    license:
+      type: Unknown
+      url: ""
 
   # --- PS5 MVFG: Recommended resident frame-generation launcher ---
   - id: ps5-mvfg
