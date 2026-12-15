@@ -1088,12 +1088,14 @@ def update_payload_from_gitea_release(payload_config: Dict, metadata: Dict) -> L
 def update_payload_from_direct(payload_config: Dict, metadata: Dict) -> List[Dict]:
     """Update payload from direct URLs."""
     versions = []
-    existing_versions = {v['version']: v for v in metadata.get('versions', [])}
 
     for ver_config in payload_config.get('manualVersions', []):
         file_name = ver_config['fileName']
         download_url = ver_config.get('url', '')
         version = ver_config['version']
+        changelog = ver_config.get('changelog', [])
+        if not isinstance(changelog, list) or not all(isinstance(note, str) for note in changelog):
+            raise ValueError(f"Expected a list of changelog strings for {payload_config['id']} {version}")
 
         # Skip empty filenames (custom actions)
         if not file_name:
@@ -1107,7 +1109,7 @@ def update_payload_from_direct(payload_config: Dict, metadata: Dict) -> List[Dic
                 'releaseDate': ver_config.get('releaseDate', ''),
                 'isDefault': False,  # Will be set by releaseDate-based sort below
                 'isPreRelease': ver_config.get('isPreRelease') is True,
-                'changelog': []
+                'changelog': changelog
             })
             continue
 
@@ -1131,7 +1133,7 @@ def update_payload_from_direct(payload_config: Dict, metadata: Dict) -> List[Dic
                 'releaseDate': ver_config.get('releaseDate', ''),
                 'isDefault': False,  # Will be set by releaseDate-based sort below
                 'isPreRelease': ver_config.get('isPreRelease') is True,
-                'changelog': []
+                'changelog': changelog
             })
         elif download_url:
             try:
@@ -1146,7 +1148,7 @@ def update_payload_from_direct(payload_config: Dict, metadata: Dict) -> List[Dic
                     'releaseDate': ver_config.get('releaseDate', ''),
                     'isDefault': False,  # Will be set by releaseDate-based sort below
                     'isPreRelease': ver_config.get('isPreRelease') is True,
-                    'changelog': []
+                    'changelog': changelog
                 })
             except Exception as e:
                 print(f"  Error downloading {file_name}: {e}")

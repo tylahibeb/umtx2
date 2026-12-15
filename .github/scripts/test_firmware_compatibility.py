@@ -451,6 +451,22 @@ class DirectSourceTests(unittest.TestCase):
         self.assertEqual([v["version"] for v in versions if v["isDefault"]], ["new"])
         self.download.assert_not_called()
 
+    def test_manual_release_notes_survive_refresh_only_on_their_version(self):
+        self.write_binary("old")
+        self.write_binary("new")
+        config = {"id": "local-payload", "manualVersions": [
+            {"version": "new", "fileName": "local.elf", "isDefault": True,
+             "changelog": ["New garage slots", "Added search"]},
+            {"version": "old", "fileName": "local.elf"},
+        ]}
+        first = self.update(config, {})
+        refreshed = self.update(config, {"versions": first})
+        self.assertEqual({v["version"]: v["changelog"] for v in refreshed},
+                         {"new": ["New garage slots", "Added search"], "old": []})
+        config["manualVersions"][0]["changelog"] = "A string would render one character per row"
+        with self.assertRaisesRegex(ValueError, "changelog"):
+            self.update(config, {})
+
     def test_missing_local_binary_with_empty_url_does_not_invent_a_version(self):
         config = {"id": "local-payload", "manualVersions": [
             {"version": "missing", "fileName": "local.elf", "url": "",
