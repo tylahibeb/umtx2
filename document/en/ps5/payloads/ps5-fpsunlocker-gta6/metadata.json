@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.4.0",
+      "fileName": "ViceTuner_v2.4.0.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.0/ViceTuner_v2.4.0.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.0/ViceTuner_v2.4.0.elf",
+      "hash": "4968bdd65278db03db7699e10f77ea6de38fb7e1fc90ddac34fae17d60ab0a98",
+      "fileSize": 525688,
+      "releaseDate": "2026-12-16",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Redesigned Web UI: new PS5-native 4-tab layout (Quick / Tuning / Visuals / System), cleaner live controls, DualSense Shortcuts reference card, live compatibility warning banner (including PS5 Pro >90% render scale OOM advisory), 1-click Copy/Download Bug Report (LAN IP auto-redacted), Copy/Import Config, and live `/api/diagnostics` telemetry.",
+        "Live Render Scale % DualSense Shortcut (#101): press `L1 + R1 + R3` (with `L2`/`R2` released) to cycle internal render resolution in real time in 5% steps from `45%` up to your boot `res_pct` ceiling with an on-screen PS5 toast showing `%` and pixel dimensions (respects the live DualSense Shortcuts toggle).",
+        "Zero-Skip 120 Hz / VRR Frame Generation Pacing: rebuilt Smooth 2x & Smooth 3x pacing with symmetric VRR spacing and GPU-adaptive timing \u2014 eliminates VRR brightness flicker, 1:2 judder, camera-pan hitches, and Smooth 3x freezes/stalls.",
+        "Smooth 30 -> 60 (and 30 -> 90 Smooth 3x) on 120 Hz Displays: fixed 30 FPS on 120 Hz TVs falling back to legacy 60 Hz pacing so camera motion is now just as smooth as 40 -> 80.",
+        "Cleaner Image Quality & Less Ghosting:",
+        "Fixed Base PS5 FrameGen cache/shimmer dot artifacts (#84, #98) and cross-frame camera-pan silhouette ghosting (#99).",
+        "Fixed 30 -> 60 character ghosting across all 3rd-person camera distances with tighter foreground depth & Smooth 2x blend thresholds.",
+        "Fixed the lower-FPS bottom strip and car shadow jitter/ghosting during high-speed driving.",
+        "Eliminated live HDR/SDR flicker flashes and RCAS sharpness pulsing between real and generated frames.",
+        "Better FrameGen Performance (#100): faster ranged GPU cache sync, improved Low-Latency buffer-idle handling, and dual-buffer ping-pong for steadier frame times in heavy traffic."
+      ]
+    },
+    {
       "version": "2.3.2",
       "fileName": "ViceTuner_v2.3.2.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.3.2/ViceTuner_v2.3.2.elf",
@@ -21,7 +44,7 @@
       "hash": "530488763e8f0dcc3c4013d84cacf8d1ddac845cfe45d3b687cf53b81fb53fb4",
       "fileSize": 491760,
       "releaseDate": "2026-12-14",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**True Frame `N-1` Depth History (`prev_depth`):** Added a lightweight `1/32`-res FP32 depth history buffer (`34 KB` L2 ping-pong) to block silhouette ghosting when characters/hair move across disoccluded backgrounds.",
