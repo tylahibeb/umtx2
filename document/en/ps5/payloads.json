@@ -121,11 +121,11 @@
     {
       "name": "kstuff-ng (Beta)",
       "filename": "kstuff.elf",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.04/kstuff.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
       "description": "Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.",
-      "version": "1.04",
+      "version": "1.05",
       "category": "Hack",
-      "checksum": "e026e08c000faba8a9efc22e37380f689f4978133ed2bfaff7f2f7d863bb0d00"
+      "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf"
     },
     {
       "name": "etaHEN",
