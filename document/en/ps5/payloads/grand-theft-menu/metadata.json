@@ -15,24 +15,26 @@
   "supportedFirmwares": [],
   "versions": [
     {
-      "version": "0.8.6",
+      "version": "0.9.0",
       "fileName": "GTM_Loader.elf",
-      "filePath": "payloads/grand-theft-menu/0.8.6/GTM_Loader.elf",
-      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.6/GTM_Loader.elf",
-      "hash": "94c59ed7c562acf9b0fcb337ff00677ed5ba90200eb0346d7b8273cfa67c0f33",
-      "fileSize": 29153528,
-      "releaseDate": "2026-12-14",
+      "filePath": "payloads/grand-theft-menu/0.9.0/GTM_Loader.elf",
+      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.0/GTM_Loader.elf",
+      "hash": "ebef47e80f4861ebb0b1aa918d870c47f4dc93992f12a4213811c90c95eebbdb",
+      "fileSize": 43374512,
+      "releaseDate": "2026-12-18",
       "isDefault": true,
       "isPreRelease": false,
       "changelog": [
-        "**PC: money works again, new installer**",
-        "\ud83d\udc1b **Money**: every money button answered *The game refused it* in v0.8.5. Wallet, bank, stash and *Open bank account* work again (checked in the game with LarpCity).",
-        "\ud83d\udd27 **Bank**: once the checking account has reached the game's limit for your story progress, the money goes into the savings account. The bank balance counts both.",
-        "\u2728 **New installer**: start screen, it also searches subfolders for your runner, and it asks whether to keep a backup of the files it replaces.",
-        "The PS5 files are the same as in v0.8.5. Everything new in [v0.8.5](https://github.com/APOTHEKKER/GrandTheftMenu/releases/tag/v0.8.5) applies.",
-        "PS5: *Bank +\u2026* may answer *The game refused it* once the checking account is full. The change for this is not in the PS5 files yet.",
-        "Please [report](https://github.com/APOTHEKKER/GrandTheftMenu/issues) anything odd.",
-        "[PC installation guide](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/docs/PC.md) \u00b7 [PS5 installation guide](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/docs/INSTALLATION.md) \u00b7 [Full changelog](https://github.com/APOTHEKKER/GrandTheftMenu/blob/main/CHANGELOG.md)"
+        "| File | What for |",
+        "|---|---|",
+        "| **`GTM_v0.9.0_PS5.zip`** | PS5: all three payloads and a short guide |",
+        "| **`GTM_v0.9.0_PC-XBOX.zip`** | PC: menu, GTM Host and installer |",
+        "| `GTM_Loader.elf` | PS5, recommended: menu **without** ViceTuner |",
+        "| `GTM+VT_Loader.elf` | PS5: menu **with** ViceTuner |",
+        "| `GTM.elf` | PS5: menu only |",
+        "| `GTM_PC_Installer.bat` | PC installer on its own |",
+        "**PC hotkeys, ViceHook support, two PS5 loaders, super jump, first person, object previews and fixes for Invisible and the F5 crash**",
+        "\ud83d\udc1b **Invisible** (Player) now calls the correct visibility function and reapplies the setting after a model or vehicle change. Reported in [#9](https://github.com/APOTHEKKER/GrandTheftMenu/issues/9)."
       ]
     }
   ]

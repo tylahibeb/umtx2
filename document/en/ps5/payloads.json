@@ -58,11 +58,11 @@
     {
       "name": "GrandTheftMenu",
       "filename": "GTM_Loader.elf",
-      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.8.6/GTM_Loader.elf",
+      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.0/GTM_Loader.elf",
       "description": "GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.",
-      "version": "0.8.6",
+      "version": "0.9.0",
       "category": "Game",
-      "checksum": "94c59ed7c562acf9b0fcb337ff00677ed5ba90200eb0346d7b8273cfa67c0f33"
+      "checksum": "ebef47e80f4861ebb0b1aa918d870c47f4dc93992f12a4213811c90c95eebbdb"
     },
     {
       "name": "PS5 MVFG",
@@ -319,11 +319,11 @@
     {
       "name": "BFpilot",
       "filename": "bfpilot.elf",
-      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0-beta.1/bfpilot.elf",
+      "url": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0-beta.2/bfpilot.elf",
       "description": "Browser-based file manager for jailbroken PS5 consoles — browse, upload, download, copy, move, rename, and delete files at http://<PS5_IP>:5905/. Built-in archive extraction (ZIP, RAR, 7z).",
-      "version": "0.5.0-beta.1",
+      "version": "0.5.0-beta.2",
       "category": "Hack",
-      "checksum": "929d10fc67bd6d4aaa56723e83a2af6f48a1936e51e96ca5f3fa04a298d85f67"
+      "checksum": "3fba55d41d1d7c3bcfccdc17ebd099d829b886cc805a092a850ef18f469300bf"
     },
     {
       "name": "WebKit Cache Remover",

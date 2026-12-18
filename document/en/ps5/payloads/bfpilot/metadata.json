@@ -14,6 +14,30 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "0.5.0-beta.2",
+      "fileName": "bfpilot.elf",
+      "filePath": "payloads/bfpilot/0.5.0-beta.2/bfpilot.elf",
+      "downloadUrl": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.0-beta.2/bfpilot.elf",
+      "hash": "3fba55d41d1d7c3bcfccdc17ebd099d829b886cc805a092a850ef18f469300bf",
+      "fileSize": 4487320,
+      "releaseDate": "2026-12-18",
+      "isDefault": true,
+      "isPreRelease": true,
+      "changelog": [
+        "\u26a0 This is a pre-release version. Use with caution.",
+        "**Pre-release \u00b7 Tested on PS5 firmware 11.6** \u00b7 [Changes since Beta 1](https://github.com/ItsBlurf/BFpilot/compare/v0.5.0-beta.1...v0.5.0-beta.2)",
+        "Beta 2 finds NTFS drives automatically and lets you start a multipart RAR",
+        "extraction by selecting a later part. It also improves package queues, translations",
+        "and the Files sidebar.",
+        "Download **`bfpilot.elf`** from **Assets** below. It\u2019s the only file you need.",
+        "Finish active jobs and exit the previous version before updating.",
+        "BFpilot keeps your saved settings.",
+        "Supported NTFS drives appear in **Files** even with Storage off. USB folder",
+        "copies show progress while counting files and skip a second scan.",
+        "On supported network moves, BFpilot checks the destination before deleting"
+      ]
+    },
+    {
       "version": "0.5.0-beta.1",
       "fileName": "bfpilot.elf",
       "filePath": "payloads/bfpilot/0.5.0-beta.1/bfpilot.elf",
@@ -21,7 +45,7 @@
       "hash": "929d10fc67bd6d4aaa56723e83a2af6f48a1936e51e96ca5f3fa04a298d85f67",
       "fileSize": 4077800,
       "releaseDate": "2026-12-16",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": true,
       "changelog": [
         "\u26a0 This is a pre-release version. Use with caution.",
