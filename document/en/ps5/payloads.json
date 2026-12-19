@@ -66,12 +66,12 @@
     },
     {
       "name": "PS5 MVFG",
-      "filename": "auto-mvfg120.elf",
-      "url": "https://github.com/Swordpdf/ps5-mvfg/releases/download/v0.9/auto-mvfg120.elf",
+      "filename": "ps5-fg-ng-1.0.0-lsfg4.elf",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.0/ps5-fg-ng-1.0.0-lsfg4.elf",
       "description": "GTA VI frame generation for PPSA38500 v01.002.001 (PS5/Pro). Load with the game closed after kstuff. Requires your own Lossless Scaling 3.2.2.0 Lossless.dll at /data/ps5-lsfg/Lossless.dll. Resident until reboot; avoid overlapping game patches.",
-      "version": "0.9",
+      "version": "1.0.0",
       "category": "Game",
-      "checksum": "b951778e8807ce9f00bb077ce418446aa9c10b4f4e3f8f6ddc8b99704ecd514e"
+      "checksum": "14d3dd14358d66d9eb28c3e7163890781738f6af61247ebde5f914cb271929a0"
     },
     {
       "name": "GTA VI FPS Unlocker",
