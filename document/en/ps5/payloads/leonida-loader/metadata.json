@@ -1,7 +1,7 @@
 {
   "id": "leonida-loader",
   "displayTitle": "LeonidaLoader (Beta)",
-  "description": "LeonidaMenu v0.7 for GTA VI Story Mode 01.002.001. Requires ps5debug. Open with R3 + D-pad Right by default. VI2GETHER is experimental. Firmware 4.xx is unverified.",
+  "description": "LeonidaMenu v0.7.1 for GTA VI Story Mode 01.002.001. Back up your save and fully close GTA VI before updating from v0.7. Requires ps5debug. Open with R3 + D-pad Right by default. Firmware 4.xx is unverified.",
   "authors": [],
   "projectUrl": "",
   "sourceRepo": "",
@@ -13,6 +13,25 @@
   "supportedFirmwares": [],
   "versions": [
     {
+      "version": "0.7.1",
+      "fileName": "LeonidaLoader_v0.7.1.elf",
+      "filePath": "payloads/leonida-loader/0.7.1/LeonidaLoader_v0.7.1.elf",
+      "downloadUrl": "",
+      "hash": "c9742632003c7fa05a2c5fd17c2bd7265b35b3653144b91c15c639babd41abbc",
+      "fileSize": 35256624,
+      "releaseDate": "",
+      "isDefault": true,
+      "isPreRelease": true,
+      "changelog": [
+        "Run up to 16 Lua or Luau mods and reload them without restarting GTA VI.",
+        "New animated theme, menu colors and adjustable button hints.",
+        "Hunger and thirst meters, up to 50 bodyguards and up to 48 zombies.",
+        "Favorite radio station in every car and teleporting with attached trailers.",
+        "Removed Give all weapons after reports that it could block early story progress.",
+        "Fixed body reset and gym stamina. VI2GETHER minimap markers move more smoothly."
+      ]
+    },
+    {
       "version": "0.7",
       "fileName": "LeonidaLoader_v0.7.elf",
       "filePath": "payloads/leonida-loader/0.7/LeonidaLoader_v0.7.elf",
@@ -20,7 +39,7 @@
       "hash": "8a7cc4e7c699fc5e37c3a34ff84a8e329d000f04d2433672d8604b1e12a035b9",
       "fileSize": 26195720,
       "releaseDate": "",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": true,
       "changelog": [
         "Experimental VI2GETHER replaces ViceOnline. Private sessions support up to eight players.",

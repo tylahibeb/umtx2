@@ -93,12 +93,12 @@
     },
     {
       "name": "LeonidaLoader (Beta)",
-      "filename": "LeonidaLoader_v0.7.elf",
-      "url": "https://tylahibeb.github.io/umtx2/payloads/leonida-loader/0.7/LeonidaLoader_v0.7.elf",
-      "description": "LeonidaMenu v0.7 for GTA VI Story Mode 01.002.001. Requires ps5debug. Open with R3 + D-pad Right by default. VI2GETHER is experimental. Firmware 4.xx is unverified.",
-      "version": "0.7",
+      "filename": "LeonidaLoader_v0.7.1.elf",
+      "url": "https://tylahibeb.github.io/umtx2/payloads/leonida-loader/0.7.1/LeonidaLoader_v0.7.1.elf",
+      "description": "LeonidaMenu v0.7.1 for GTA VI Story Mode 01.002.001. Back up your save and fully close GTA VI before updating from v0.7. Requires ps5debug. Open with R3 + D-pad Right by default. Firmware 4.xx is unverified.",
+      "version": "0.7.1",
       "category": "Hack",
-      "checksum": "8a7cc4e7c699fc5e37c3a34ff84a8e329d000f04d2433672d8604b1e12a035b9"
+      "checksum": "c9742632003c7fa05a2c5fd17c2bd7265b35b3653144b91c15c639babd41abbc"
     },
     {
       "name": "HearBridge PS5",
