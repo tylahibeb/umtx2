@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.4.1",
+      "fileName": "ViceTuner_v2.4.1.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.1/ViceTuner_v2.4.1.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.1/ViceTuner_v2.4.1.elf",
+      "hash": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
+      "fileSize": 525792,
+      "releaseDate": "2026-12-22",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "Full GTA VI 01.003.001 Support (alongside 01.000 - 01.002):",
+        "Automatic game version detection across PPSA01547, PPSA29660, and PPSA38500 \u2014 just launch the game and ViceTuner picks the right profile automatically.",
+        "Full support on 01.003.001 for FPS unlock (accurate 1.0x speed), Internal Render Scale (TAA2U & PSSR), built-in 120 Hz output, VRR LFC, Pause/Map 120 FPS, Frame Generation, Pro/Base High-Res memory expansion, Performance tweaks (Shadows, Reflections, Volumetrics, LOD, BVH, Motion Blur), ReShade Visuals & sliders, Camera FOV & Ultrawide Aspect, and all Anti-Downgrade switches (Sky Fix, LOD Lock, Action-Mode Quality Lock).",
+        "Fixed the 01.003.001 startup crash (CE-108255-1) caused by read-only scratch memory.",
+        "New MOTION 2x Frame Generation Mode:",
+        "Added MOTION 2x (fg_mode=3), an adaptive 2x FrameGen mode with multi-sample depth checks for cleaner character edges and less ghosting around moving objects.",
+        "Added an optional Enhanced HUD toggle (fg_enhanced_hud) for extra protection on translucent HUD overlays and minimap in MOTION 2x, plus local Focus tint protection.",
+        "SDR & Display Format Fixes (#104, #105):",
+        "Frame Generation now detects the exact SDR or HDR format registered by the game instead of guessing, fixing SDR color issues and safely blocking unsupported buffer formats.",
+        "Hides the FrameGen multiplier badge whenever generated buffers are not active."
+      ]
+    },
+    {
       "version": "2.4.0",
       "fileName": "ViceTuner_v2.4.0.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.0/ViceTuner_v2.4.0.elf",
@@ -21,7 +44,7 @@
       "hash": "4968bdd65278db03db7699e10f77ea6de38fb7e1fc90ddac34fae17d60ab0a98",
       "fileSize": 525688,
       "releaseDate": "2026-12-16",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Redesigned Web UI: new PS5-native 4-tab layout (Quick / Tuning / Visuals / System), cleaner live controls, DualSense Shortcuts reference card, live compatibility warning banner (including PS5 Pro >90% render scale OOM advisory), 1-click Copy/Download Bug Report (LAN IP auto-redacted), Copy/Import Config, and live `/api/diagnostics` telemetry.",

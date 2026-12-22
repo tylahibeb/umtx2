@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "0.5.1",
+      "fileName": "bfpilot.elf",
+      "filePath": "payloads/bfpilot/0.5.1/bfpilot.elf",
+      "downloadUrl": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.1/bfpilot.elf",
+      "hash": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
+      "fileSize": 4536472,
+      "releaseDate": "2026-12-21",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Tested on PS5 firmware 11.6**",
+        "This update fixes recursive permissions and protects your files when two devices use BFpilot at the same time.",
+        "Select a folder in **Files** and choose **More \u2192 Change Permissions**. Enter a value",
+        "such as `755` or `777`, or use the checkboxes. To include the contents,",
+        "check **Apply recursively to all subdirectories & files** before applying.",
+        "This applies the same mode to files and folders, even if the parent already",
+        "has that mode. Use only the access you need. Removing folder access can",
+        "make the contents inaccessible. Symbolic links are skipped and the operation",
+        "stops at a different filesystem. Cancelling stops further work. Changes",
+        "already made remain in place."
+      ]
+    },
+    {
       "version": "0.5.0",
       "fileName": "bfpilot.elf",
       "filePath": "payloads/bfpilot/0.5.0/bfpilot.elf",
@@ -21,7 +44,7 @@
       "hash": "b9226a4321de09d434579d651b9fdbb5ce0ccbe5c65f86bb2e951c324da4df9f",
       "fileSize": 3529144,
       "releaseDate": "2026-12-19",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "SMB2/3 connections, share browsing, file operations, transfers and text editing.",
