@@ -58,11 +58,11 @@
     {
       "name": "GrandTheftMenu",
       "filename": "GTM_Loader.elf",
-      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.5/GTM_Loader.elf",
+      "url": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.9/GTM_Loader.elf",
       "description": "GTA VI Story Mode only (PPSA38500 v01.002.001). Includes ViceTuner. Load before the game and avoid overlapping FPS patches. Open with L3 + R3 + L1 + R1.",
-      "version": "0.9.5",
+      "version": "0.9.9",
       "category": "Game",
-      "checksum": "ebff2181dc107fa053c1c6e555bc161ad3ce3aaa2d32c2efb845761a47d23fa3"
+      "checksum": "df21646dd6c4c8407db4c95c714e91f2817886d99521ddf961ffbcec69a52545"
     },
     {
       "name": "PS5 MVFG",
@@ -102,12 +102,12 @@
     },
     {
       "name": "HearBridge PS5",
-      "filename": "HearBridge-1.5.1.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.1/HearBridge-1.5.1.elf",
+      "filename": "HearBridge-1.5.2.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
       "description": "Bluetooth game and system audio for A2DP SBC headsets using the console Bluetooth. Control WebUI on port 8090.",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "category": "Uncategorized",
-      "checksum": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d"
+      "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340"
     },
     {
       "name": "kstuff-lite (drakmor fork)",

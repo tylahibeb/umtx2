@@ -15,6 +15,23 @@
   "supportedFirmwares": [],
   "versions": [
     {
+      "version": "1.5.2",
+      "fileName": "HearBridge-1.5.2.elf",
+      "filePath": "payloads/hearbridge/1.5.2/HearBridge-1.5.2.elf",
+      "downloadUrl": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
+      "hash": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
+      "fileSize": 1408408,
+      "releaseDate": "2026-12-24",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**AAC support:** AAC-LC for headsets that support it. Auto picks AAC over SBC when the headset offers it.",
+        "**Auto-connect:** after a case close, saved devices are paged in turn.",
+        "**Volume and latency:** a headset with no saved volume starts at 80. The latency value goes back to the Auto value when Auto is selected again.",
+        "**Firmware 14.xx:** built with ps5-payload-sdk v0.50, which adds firmware 14.00, 14.10, 14.20 and 14.22. Firmware 14.23 is not included."
+      ]
+    },
+    {
       "version": "1.5.1",
       "fileName": "HearBridge-1.5.1.elf",
       "filePath": "payloads/hearbridge/1.5.1/HearBridge-1.5.1.elf",
@@ -22,7 +39,7 @@
       "hash": "ca6255a7c1efbc36faa25841959ed057fa87307df8528357a2862e894b7bdb3d",
       "fileSize": 1235016,
       "releaseDate": "2026-12-21",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Sony LDAC support:** 48 kHz stereo up to 990 kbps with adaptive bitrate (thanks to @johnneerdael).",
