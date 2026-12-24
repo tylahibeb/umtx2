@@ -19,6 +19,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "1.7beta14a",
+      "fileName": "shadowmountplus.elf",
+      "filePath": "payloads/shadowmountplus/1.7beta14a/shadowmountplus.elf",
+      "downloadUrl": "https://github.com/drakmor/ShadowMountPlus/releases/download/1.7beta14a/ShadowMountPlus_1.7beta14a.zip",
+      "hash": "5972bb863c056cbc8f01631386c091057dfdf00f0fdef2f18d8953672cec5808",
+      "fileSize": 3667760,
+      "releaseDate": "2026-12-23",
+      "isDefault": true,
+      "isPreRelease": true,
+      "changelog": [
+        "\u26a0 This is a pre-release version. Use with caution.",
+        "Added alphabetical library sorting",
+        "Added Install All PKGs for local, USB and SMB folders with automatic installation order (base \u2192 update \u2192 DLC).",
+        "Added direct installation of local patches and DLC.",
+        "Fixed background scanning conflicts with application launches and game switching.",
+        "Fixed backport retries and FakeLib merging.",
+        "Improved game transfers with free space checks and automatic manual.lst updates.",
+        "Reduced stack usage and improved stability with large libraries.",
+        "Improved ShellCore startup reliability and error diagnostics.",
+        "Fixed filename case correction, configuration error notifications, Calculate Size persistence and PS5 controller navigation."
+      ]
+    },
+    {
       "version": "1.17beta13b",
       "fileName": "shadowmountplus.elf",
       "filePath": "payloads/shadowmountplus/1.17beta13b/shadowmountplus.elf",
@@ -26,7 +49,7 @@
       "hash": "ae28a25402ffa3d11edf0de835aab052d2514ac7b1a4b0a50c38ddb853b5986e",
       "fileSize": 3643120,
       "releaseDate": "2026-12-23",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Testkit/Devkit detection"
@@ -41,8 +64,9 @@
       "fileSize": 3643120,
       "releaseDate": "2026-12-23",
       "isDefault": false,
-      "isPreRelease": false,
+      "isPreRelease": true,
       "changelog": [
+        "\u26a0 This is a pre-release version. Use with caution.",
         "Support up to FW 14.42",
         "Add 14.10 TestKit ShellCore offsets by @ng643 in https://github.com/drakmor/ShadowMountPlus/pull/261",
         "Add 14.00 TestKit ShellCore offsets by @bb91z in https://github.com/drakmor/ShadowMountPlus/pull/263",

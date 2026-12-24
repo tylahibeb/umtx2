@@ -15,26 +15,26 @@
   "supportedFirmwares": [],
   "versions": [
     {
-      "version": "0.9.0",
+      "version": "0.9.5",
       "fileName": "GTM_Loader.elf",
-      "filePath": "payloads/grand-theft-menu/0.9.0/GTM_Loader.elf",
-      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.0/GTM_Loader.elf",
-      "hash": "ebef47e80f4861ebb0b1aa918d870c47f4dc93992f12a4213811c90c95eebbdb",
-      "fileSize": 43374512,
-      "releaseDate": "2026-12-18",
+      "filePath": "payloads/grand-theft-menu/0.9.5/GTM_Loader.elf",
+      "downloadUrl": "https://github.com/APOTHEKKER/GrandTheftMenu/releases/download/v0.9.5/GTM_Loader.elf",
+      "hash": "ebff2181dc107fa053c1c6e555bc161ad3ce3aaa2d32c2efb845761a47d23fa3",
+      "fileSize": 43554736,
+      "releaseDate": "2026-12-23",
       "isDefault": true,
       "isPreRelease": false,
       "changelog": [
         "| File | What for |",
         "|---|---|",
-        "| **`GTM_v0.9.0_PS5.zip`** | PS5: all three payloads and a short guide |",
-        "| **`GTM_v0.9.0_PC-XBOX.zip`** | PC: menu, GTM Host and installer |",
+        "| **`GTM-Remote-Loader_v1.0.0.exe`** | Windows app for PS5 transfers and PC installation, updates and removal |",
+        "| **`GTM_v0.9.5_PS5.zip`** | PS5: all three payloads and a short guide |",
+        "| **`GTM_v0.9.5_PC-XBOX.zip`** | PC: menu, GTM Host and installer |",
         "| `GTM_Loader.elf` | PS5, recommended: menu **without** ViceTuner |",
         "| `GTM+VT_Loader.elf` | PS5: menu **with** ViceTuner |",
         "| `GTM.elf` | PS5: menu only |",
         "| `GTM_PC_Installer.bat` | PC installer on its own |",
-        "**PC hotkeys, ViceHook support, two PS5 loaders, super jump, first person, object previews and fixes for Invisible and the F5 crash**",
-        "\ud83d\udc1b **Invisible** (Player) now calls the correct visibility function and reapplies the setting after a model or vehicle change. Reported in [#9](https://github.com/APOTHEKKER/GrandTheftMenu/issues/9)."
+        "**Superpowers with their own power wheel, Gore mode, saved settings, Quit Game in the PC pause menu and a safer super jump**"
       ]
     }
   ]

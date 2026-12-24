@@ -14,6 +14,24 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.4.2",
+      "fileName": "ViceTuner_v2.4.2.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.2/ViceTuner_v2.4.2.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.2/ViceTuner_v2.4.2.elf",
+      "hash": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
+      "fileSize": 526096,
+      "releaseDate": "2026-12-23",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "What's new in v2.4.2:",
+        "Added PS5 firmware support up to 14.42 (14.00, 14.10, 14.20, 14.22, 14.23, 14.40, and 14.42), fixing the immediate startup crash on FW 14.xx (#114).",
+        "Found a bug or have feedback?",
+        "Report issues on GitHub Issues: https://github.com/HSgod/ViceTuner/issues",
+        "Join the community on Discord: https://discord.gg/Gv3dtgbc8"
+      ]
+    },
+    {
       "version": "2.4.1",
       "fileName": "ViceTuner_v2.4.1.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.1/ViceTuner_v2.4.1.elf",
@@ -21,7 +39,7 @@
       "hash": "18abbee9eb4b72bae6858fa64c327fb18b18f4cfc11ab6a722990c23c3c506f6",
       "fileSize": 525792,
       "releaseDate": "2026-12-22",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "Full GTA VI 01.003.001 Support (alongside 01.000 - 01.002):",
