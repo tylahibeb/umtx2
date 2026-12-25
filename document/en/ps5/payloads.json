@@ -139,11 +139,11 @@
     {
       "name": "nanoDNS",
       "filename": "nanodns.elf",
-      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4/nanodns.elf",
+      "url": "https://github.com/drakmor/nanoDNS/releases/download/0.4a/nanodns.elf",
       "description": "DNS proxy server for PS5 - blocks PlayStation telemetry domains",
-      "version": "0.4",
+      "version": "0.4a",
       "category": "Networking",
-      "checksum": "dcb845f3570771275b22b37534bf924a7f8ae219fb91ef00c6bccab85d1c2420"
+      "checksum": "9accb9763d126fd012eb75d870791d6ed104036424d63cefd7bbc37713b1f464"
     },
     {
       "name": "pldmgr",
