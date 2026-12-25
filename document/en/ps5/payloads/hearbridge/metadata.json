@@ -15,6 +15,20 @@
   "supportedFirmwares": [],
   "versions": [
     {
+      "version": "1.5.3",
+      "fileName": "HearBridge-1.5.3.elf",
+      "filePath": "payloads/hearbridge/1.5.3/HearBridge-1.5.3.elf",
+      "downloadUrl": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
+      "hash": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d",
+      "fileSize": 1408216,
+      "releaseDate": "2026-12-25",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Firmware 14.42:** rebuilt with the latest ps5-payload-sdk (commit dfcd88c) for PS5 firmware 14.42 support."
+      ]
+    },
+    {
       "version": "1.5.2",
       "fileName": "HearBridge-1.5.2.elf",
       "filePath": "payloads/hearbridge/1.5.2/HearBridge-1.5.2.elf",
@@ -22,7 +36,7 @@
       "hash": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340",
       "fileSize": 1408408,
       "releaseDate": "2026-12-24",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**AAC support:** AAC-LC for headsets that support it. Auto picks AAC over SBC when the headset offers it.",

@@ -102,12 +102,12 @@
     },
     {
       "name": "HearBridge PS5",
-      "filename": "HearBridge-1.5.2.elf",
-      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.2/HearBridge-1.5.2.elf",
+      "filename": "HearBridge-1.5.3.elf",
+      "url": "https://github.com/X-F1REBALL-X/HearBridge-PS5/releases/download/v1.5.3/HearBridge-1.5.3.elf",
       "description": "Bluetooth game and system audio for A2DP SBC headsets using the console Bluetooth. Control WebUI on port 8090.",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "category": "Uncategorized",
-      "checksum": "bd7f28fd5338e79529e4af6367b894a827794ea8005a8cd2be9876f518dcd340"
+      "checksum": "a78bb8f5b4d761309f01bafff4c3a65382fa79f99984306bcd143f2a492cff0d"
     },
     {
       "name": "kstuff-lite (drakmor fork)",
