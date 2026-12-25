@@ -14,6 +14,52 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.4.3b",
+      "fileName": "ViceTuner_v2.4.3b.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.3b/ViceTuner_v2.4.3b.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3b/ViceTuner_v2.4.3b.elf",
+      "hash": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8",
+      "fileSize": 560936,
+      "releaseDate": "2026-12-25",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "What's new in v2.4.3b:",
+        "Full Mode & Frame Generation fixed on FW 14.xx FPKGs (#129, #132):",
+        "Fixed installed PS5 FPKGs (e.g. FW 14.40 / 14.42 with kstuff-ng / ElKerninoStuff) wrongly falling back to limited XOM Data-Only Mode when .text is mapped with prot=0x4. ViceTuner now runs a safe read-only check first and uses Full Mode automatically when .text is readable.",
+        "Fixed Frame Generation and VRR LFC failing to find a code cave in private PRXs (libc.prx) on FW 14.xx FPKGs with prot=0x4, removing the false \"Occupied .text cave / VI-Patch\" warning.",
+        "Retail PSN / disc copies (true hardware XOM) still switch safely to XOM Data-Only Mode with zero crashes.",
+        "Fixed PS5 Pro loading-screen crash in XOM Data-Only Mode (#132):",
+        "Stopped ViceTuner from automatically triggering CSettingsManager::ApplySettings during boot/loading from leftover Full-Mode configs (like res_pct=60).",
+        "FPS Cap, Motion Blur, LOD Scale, Auto-FPS LOD, and live FPS counter still apply automatically at boot; live XOM graphics and Pro PSSR Render Scale tweaks now apply only when toggled in the Web UI once in-game.",
+        "Fixed XOM Data-Only FPS getting capped to 30 when fg=1 + refresh_hz=60 was saved (#131):",
+        "XOM mode no longer clamps your FPS cap down to 30 for Frame Generation that cannot run in Data-Only Mode, and clarified the log wording."
+      ]
+    },
+    {
+      "version": "2.4.3",
+      "fileName": "ViceTuner_v2.4.3.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.3/ViceTuner_v2.4.3.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3/ViceTuner_v2.4.3.elf",
+      "hash": "e7cfd703ef79a46252d6184a931cb7ea09fa65ca4f03d6ea2d1c8a5301a9057c",
+      "fileSize": 544008,
+      "releaseDate": "2026-12-25",
+      "isDefault": false,
+      "isPreRelease": false,
+      "changelog": [
+        "What's new in v2.4.3:",
+        "Retail XOM Data-Only Mode (fixes FW 14.xx startup crash / false eboot mismatch on retail PSN & disc copies):",
+        "Automatically detects hardware execute-only game code (.text XOM, prot=0x4) and switches to a safe RAM-only mode instead of crashing with CE-118528-5 or reporting a false build mismatch.",
+        "Verifies GTA VI (01.000 - 01.002 and 01.003.001) safely via read-only vtables without ever reading or modifying .text.",
+        "Live in-game support on retail XOM for:",
+        "FPS Cap (30 / 40 / 60 FPS with accurate 1.0x game speed)",
+        "Live Web UI FPS Counter and Frame-Time graph (read-only fwTimer telemetry)",
+        "Live LOD Scale and Auto-FPS Dynamic LOD (40 / 60 FPS)",
+        "Live Motion Blur toggle",
+        "Live Low Shadows (Tier 1 - Tier 3, including RT Dynamic & RT LOD Shadows), Low Reflections, Low Volumetrics, and Low RT BVH"
+      ]
+    },
+    {
       "version": "2.4.2",
       "fileName": "ViceTuner_v2.4.2.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.2/ViceTuner_v2.4.2.elf",
@@ -21,7 +67,7 @@
       "hash": "c5eec71d9b933a2b2374a1bb9a2dcc8d4213f8b62d2d050908d1b45f6d56cbc7",
       "fileSize": 526096,
       "releaseDate": "2026-12-23",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "What's new in v2.4.2:",
