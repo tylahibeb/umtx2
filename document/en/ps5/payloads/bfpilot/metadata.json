@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "0.5.2",
+      "fileName": "bfpilot.elf",
+      "filePath": "payloads/bfpilot/0.5.2/bfpilot.elf",
+      "downloadUrl": "https://github.com/ItsBlurf/BFpilot/releases/download/v0.5.2/bfpilot.elf",
+      "hash": "de742a41ce2ead97e3648345e77fcffe9860aeb9b28e6cd1102eabd5513058cf",
+      "fileSize": 4536472,
+      "releaseDate": "2026-12-26",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "**Tested on PS5 firmware 11.6** \u00b7 [Changes since 0.5.1](https://github.com/ItsBlurf/BFpilot/compare/v0.5.1...v0.5.2)",
+        "This update installs packages straight from your network and NTFS drives, protects your files in",
+        "several rare situations, adds startup support for newer PS5 firmware and updates",
+        "the archive and SMB libraries with important security fixes.",
+        "Download **`bfpilot.elf`** from **Assets** below. It's the only file you need.",
+        "Finish active jobs and exit the previous version before updating.",
+        "BFpilot keeps your saved settings.",
+        "BFpilot 0.5.1 cannot start on firmware **14.23, 14.40 and 14.42**. 0.5.2 is built",
+        "with a newer PS5 payload SDK that knows these versions. You still need a",
+        "working jailbreak with an ELF loader made for your exact firmware. The published"
+      ]
+    },
+    {
       "version": "0.5.1",
       "fileName": "bfpilot.elf",
       "filePath": "payloads/bfpilot/0.5.1/bfpilot.elf",
@@ -21,7 +44,7 @@
       "hash": "5056adf7ee1a1d3b8d46aefec8ba660e63616b2ce6d9cae8fb5dceaca40a3b56",
       "fileSize": 4536472,
       "releaseDate": "2026-12-21",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "**Tested on PS5 firmware 11.6**",
