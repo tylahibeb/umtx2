@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "0.18.2",
+      "fileName": "CheatRunner.elf",
+      "filePath": "payloads/cheatrunner/0.18.2/CheatRunner.elf",
+      "downloadUrl": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
+      "hash": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3",
+      "fileSize": 8289200,
+      "releaseDate": "2026-12-27",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "A compatibility update: CheatRunner is now built with the latest **PS5 Payload SDK**, adding support up to firmware **14.42**.",
+        "See the full changelog here: [Changelog](https://github.com/notmaj0r/CheatRunner/blob/main/CHANGELOG.md)",
+        "If you encounter any issues, please report them through [GitHub](https://github.com/notmaj0r/CheatRunner/issues) or in our [Discord](https://discord.gg/E4g6fEqp46) server!",
+        "---",
+        "**Firmware support up to 14.42** (adds 14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42).",
+        "**Rebuilt with the latest SDK**",
+        "**New supporters** added to the Support screen. Thank you!",
+        "> After updating, reload the page so your browser picks up the new interface.",
+        "---",
+        "**If CheatRunner was useful to you, please consider supporting its development.**"
+      ]
+    },
+    {
       "version": "0.18.1",
       "fileName": "CheatRunner.elf",
       "filePath": "payloads/cheatrunner/0.18.1/CheatRunner.elf",
@@ -21,7 +44,7 @@
       "hash": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8",
       "fileSize": 8289200,
       "releaseDate": "2026-11-03",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "CheatRunner v0.18.1",

@@ -40,11 +40,11 @@
     {
       "name": "CheatRunner",
       "filename": "CheatRunner.elf",
-      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.1/CheatRunner.elf",
+      "url": "https://github.com/notmaj0r/CheatRunner/releases/download/v0.18.2/CheatRunner.elf",
       "description": "Web-based cheat trainer and launcher for jailbroken PS5 consoles. Load .mc4, .shn, and .json cheat files with real-time toggle and crash detection. WebUI on port 9999.",
-      "version": "0.18.1",
+      "version": "0.18.2",
       "category": "Game",
-      "checksum": "80535260027983f09fc9d131e11e13591de61ef5eeea458825598263862d2ce8"
+      "checksum": "48876a10625637390b1a6cdb0849b97a67c363de1bb2de798b16b82f830c30f3"
     },
     {
       "name": "Vice Suite",
@@ -75,12 +75,12 @@
     },
     {
       "name": "GTA VI FPS Unlocker",
-      "filename": "ViceTuner_v2.4.3b.elf",
-      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.3b/ViceTuner_v2.4.3b.elf",
+      "filename": "ViceTuner_v2.4.4.elf",
+      "url": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.4/ViceTuner_v2.4.4.elf",
       "description": "GTA VI FPS and resolution controls for v01.002.001 (PPSA01547/PPSA29660/PPSA38500), with experimental frame generation. Load before the game; avoid overlapping game patches.",
-      "version": "2.4.3b",
+      "version": "2.4.4",
       "category": "Game",
-      "checksum": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8"
+      "checksum": "ec3637ce619dadb31b15e117c5bb8e8ac5e974dfebf4fa6d5f79ea151549447c"
     },
     {
       "name": "VI-Patch",
@@ -121,11 +121,11 @@
     {
       "name": "kstuff-ng (Beta)",
       "filename": "kstuff.elf",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.05/kstuff.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf",
       "description": "Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.",
-      "version": "1.05",
+      "version": "1.06",
       "category": "Hack",
-      "checksum": "9eaf97eb17fe570ae8d30d553ff4b980252304ee06826070a5c565245e20bdcf"
+      "checksum": "6dc551d67cbdf35fcaa5bf7f6f23c69e41b0304ebad8f32c5c5a19f1563663e3"
     },
     {
       "name": "etaHEN",

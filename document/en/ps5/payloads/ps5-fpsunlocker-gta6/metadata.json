@@ -14,6 +14,29 @@
   "toPort": 9021,
   "versions": [
     {
+      "version": "2.4.4",
+      "fileName": "ViceTuner_v2.4.4.elf",
+      "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.4/ViceTuner_v2.4.4.elf",
+      "downloadUrl": "https://github.com/HSgod/ViceTuner/releases/download/v2.4.4/ViceTuner_v2.4.4.elf",
+      "hash": "ec3637ce619dadb31b15e117c5bb8e8ac5e974dfebf4fa6d5f79ea151549447c",
+      "fileSize": 579032,
+      "releaseDate": "2026-12-26",
+      "isDefault": true,
+      "isPreRelease": false,
+      "changelog": [
+        "What's new in v2.4.4:",
+        "Universal XOM Data-Only Mode for all retail GTA VI builds (#139, #142):",
+        "Retail PSN & disc copies on previously unmapped builds (including 01.002.002, 01.003.000, and future updates) now work automatically without needing hardcoded build offsets.",
+        "Safely discovers live FPS telemetry (fwTimer) and CSettingsManager in RAM, auto-applying FPS Cap (30 / 40 / 60 FPS), Motion Blur, and LOD Scale once loaded in-game (~40s) with cutscene/reload keepalive.",
+        "Live in-game graphics tweaks (Low Shadows T1-T3, Low Reflections, Low Volumetrics, Low RT BVH, PS5 Pro Half-Res RT) and PS5 Pro PSSR Render Scale (50% / 59% / 67%) apply immediately when toggled in the Web UI.",
+        "Fixed live XOM settings & FW 14.40 / 14.42 compatibility:",
+        "Fixed live CSettingsManager tweaks (FPS, graphics, and PS5 Pro PSSR) silently reverting to stock when ApplySettings ran \u2014 ViceTuner now updates m_PendingSettings (+0x6a0) so live changes stick on both mapped and unmapped retail builds.",
+        "Fixed RAM write failures on FW 14.40 / 14.42 when mdbg_copyin is blocked on RW pages using a safe RW-only page-table fallback, and fixed the FW 14.40 boot/scan kernel panic.",
+        "Hidden Full-Mode-only presets on the Quick tab in XOM Data-Only Mode so only supported live controls are shown (#135).",
+        "Persistent Camera FOV & Ultrawide Aspect Ratio (Full Mode):"
+      ]
+    },
+    {
       "version": "2.4.3b",
       "fileName": "ViceTuner_v2.4.3b.elf",
       "filePath": "payloads/ps5-fpsunlocker-gta6/2.4.3b/ViceTuner_v2.4.3b.elf",
@@ -21,7 +44,7 @@
       "hash": "43dc89cad9bed2ff37c02ca76dd924e907d68ba37cc96a91944883f1437354f8",
       "fileSize": 560936,
       "releaseDate": "2026-12-25",
-      "isDefault": true,
+      "isDefault": false,
       "isPreRelease": false,
       "changelog": [
         "What's new in v2.4.3b:",
