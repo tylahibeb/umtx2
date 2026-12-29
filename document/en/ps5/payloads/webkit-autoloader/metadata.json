@@ -14,26 +14,26 @@
   },
   "versions": [
     {
-      "version": "0.9.0",
-      "fileName": "webkit-autoloader-installer_v0.9.0.elf",
-      "filePath": "payloads/webkit-autoloader/0.9.0/webkit-autoloader-installer_v0.9.0.elf",
-      "downloadUrl": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf",
-      "hash": "64a06c787918d2eb8822545e98a8a187dee3e3a21d5e2485c30512719300fdbe",
+      "version": "0.9.1",
+      "fileName": "webkit-autoloader-installer_v0.9.1.elf",
+      "filePath": "payloads/webkit-autoloader/0.9.1/webkit-autoloader-installer_v0.9.1.elf",
+      "downloadUrl": "https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-installer_v0.9.1.elf",
+      "hash": "ef36d77f5bc83fca3a580326c6cef74820b96321578d7d344ec246f858271904",
       "fileSize": 1819904,
-      "releaseDate": "2026-12-07",
+      "releaseDate": "2026-12-29",
       "isDefault": true,
       "isPreRelease": false,
       "changelog": [
-        "Updated @ufm42's Wobkot to [`728f988`](https://github.com/ufm42/wobkot/tree/728f988)",
-        "Relapse now works fully offline.",
-        "Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to v0.1.8",
-        "includes bundled [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) v0.6.6",
-        "Updated [ps5-elfldr](https://github.com/itsPLK/ps5-elfldr) to v0.28",
-        "Dropped the Poops payload; Wobkot Relapse is the only kernel exploit.",
+        "**Faster ELF loading**: Stage the ELF with bulk writes instead of per-word writes. Thanks to @rdmrocha.",
+        "Updated [ps5-elfldr](https://github.com/itsPLK/ps5-elfldr) to v0.28.1.",
+        "Updated [ps5-unified-autoloader](https://github.com/itsPLK/ps5-unified-autoloader) to v0.1.9, including [Payload Manager](https://github.com/itsPLK/ps5-payload-manager) v0.6.7.",
         "---",
         "| Platform | File |",
         "|---|---|",
-        "| **PS5** (installer payload) | [webkit-autoloader-installer_v0.9.0.elf](https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.0/webkit-autoloader-installer_v0.9.0.elf) |"
+        "| **PS5** (installer payload) | [webkit-autoloader-installer_v0.9.1.elf](https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-installer_v0.9.1.elf) |",
+        "| **Linux / macOS / WSL** (installer-host) | [webkit-autoloader-host_v0.9.1.py](https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-host_v0.9.1.py) |",
+        "| **Windows** (installer-host) | [webkit-autoloader-host_v0.9.1.exe](https://github.com/itsPLK/ps5-webkit-autoloader/releases/download/v0.9.1/webkit-autoloader-host_v0.9.1.exe) |",
+        "---"
       ]
     }
   ],
