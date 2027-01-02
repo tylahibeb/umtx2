@@ -66,12 +66,12 @@
     },
     {
       "name": "PS5 MVFG",
-      "filename": "ps5-fg-ng-1.0.1-lsfg4.elf",
-      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.1/ps5-fg-ng-1.0.1-lsfg4.elf",
+      "filename": "ps5-fg-ng-1.0.2-lsfg4.elf",
+      "url": "https://github.com/Swordpdf/ps5-fgng/releases/download/v1.0.2/ps5-fg-ng-1.0.2-lsfg4.elf",
       "description": "GTA VI frame generation for PPSA38500 v01.002.001 (PS5/Pro). Load with the game closed after kstuff. Requires your own Lossless Scaling 3.2.2.0 Lossless.dll at /data/ps5-lsfg/Lossless.dll. Resident until reboot; avoid overlapping game patches.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "category": "Game",
-      "checksum": "440004e937162c1edb1bcedadbc02d8006fed1320362539565e9eb4f8f8f025a"
+      "checksum": "b249f126dc2ca765aa8518e407410fa9e593c4c1f0fc618804f2d5f981f5316b"
     },
     {
       "name": "GTA VI FPS Unlocker",
@@ -121,11 +121,11 @@
     {
       "name": "kstuff-ng (Beta)",
       "filename": "kstuff.elf",
-      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf",
+      "url": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.07/kstuff.elf",
       "description": "Kstuff-ng FPKG enabler. Upstream labels v1.02 Beta despite its normal GitHub release flag. Use as an alternative to other kstuff implementations, not alongside them.",
-      "version": "1.06",
+      "version": "1.07",
       "category": "Hack",
-      "checksum": "6dc551d67cbdf35fcaa5bf7f6f23c69e41b0304ebad8f32c5c5a19f1563663e3"
+      "checksum": "3b74121ed706cb3181c1ff5c0c4b2951016aa89f943f676c5e87a91bcacebe43"
     },
     {
       "name": "etaHEN",

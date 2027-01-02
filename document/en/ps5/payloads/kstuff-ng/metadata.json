@@ -23,26 +23,26 @@
   },
   "versions": [
     {
-      "version": "1.06",
+      "version": "1.07",
       "fileName": "kstuff.elf",
-      "filePath": "payloads/kstuff-ng/1.06/kstuff.elf",
-      "downloadUrl": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.06/kstuff.elf",
-      "hash": "6dc551d67cbdf35fcaa5bf7f6f23c69e41b0304ebad8f32c5c5a19f1563663e3",
-      "fileSize": 2094664,
-      "releaseDate": "2026-12-26",
+      "filePath": "payloads/kstuff-ng/1.07/kstuff.elf",
+      "downloadUrl": "https://github.com/EchoStretch/kstuff-ng/releases/download/v1.07/kstuff.elf",
+      "hash": "3b74121ed706cb3181c1ff5c0c4b2951016aa89f943f676c5e87a91bcacebe43",
+      "fileSize": 2264584,
+      "releaseDate": "2027-01-02",
       "isDefault": true,
       "isPreRelease": false,
       "changelog": [
         "**Supports Firmware 1.00-14.42**",
-        "| Your firmware | Download |",
-        "|---|---|",
-        "| **13.60 and below** | `kstuff.elf` |",
-        "| **14.00, 14.10, 14.20, 14.22, 14.23, 14.40, 14.42** | `kstuff-14xx.elf` |",
-        "**On 13.60 or below:** this version of `kstuff.elf` hasn't been tested on a console yet. If you have trouble with it, go back to [v1.05](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.05) and open an issue.",
-        "They aren't interchangeable, and neither one checks that it's on the right firmware. If you use an autoloader on 14.xx, make sure it loads `kstuff-14xx.elf`.",
-        "A huge thanks to @sleirsgoevy for the help and creating this project, and to @drakmor, @Pharaoh2k, @ArkSama, @AsakuraFuuko, @zecoxao, @flatz, @idlesauce, @buzzer-re and @Al-Azif and everyone else who contributed. Your work and support are greatly appreciated!",
-        "**14.xx support (new)**",
-        "PS5 and PS4 FPKGs, FSELFs and licensed games on 14.00 to 14.42 (Thanks to @mja00, @Fenix46, @veikoon, @xdrigo1, @CandyIsaChad, @thelogicalgate and @xoalt)."
+        "`kstuff-14xx.elf` is no longer needed. **`kstuff.elf` now supports all PS5 firmwares from 1.00 through 14.42 automatically** by selecting the TF or 14.xx no-TF kernel path at runtime. If your autoloader was pointing to `kstuff-14xx.elf`, update it back to `kstuff.elf`.",
+        "A huge thanks to @sleirsgoevy for the help and creating this project, and to @drakmor, @Pharaoh2k, @mja00, @ArkSama, @AsakuraFuuko, @zecoxao, @flatz, @idlesauce, @buzzer-re and @Al-Azif and everyone else who contributed. Your work and support are greatly appreciated!",
+        "**Unified single-ELF build (1.00-14.42):** Merged the TF (`1.00-13.60`) and no-TF (`14.00-14.42`) KELF/UELF/userland paths into one `kstuff.elf` with runtime firmware detection (Thanks to @Pharaoh2k).",
+        "**Encrypted FPKG & Multi-PKG DLC support on 14.00-14.42 + automatic license repair:** Restores missing FPKG/DLC licenses on load (including multi-PKG DLC) and mounts encrypted FPKGs across `14.00-14.42` (Thanks to @mja00, with follow-up hardening by @Pharaoh2k and @Fenix46).",
+        "**Much faster FPKG patch install on 14.20-14.42:** Polled alias worker/read replies, merged PTE readbacks, shared stock alias window, escalating alias-1423 race copy window (`0x20000 -> 0x60000 -> 0x171140`), re-enabled validated MSGBUF polled completion, and overlapped ShellUI watcher startup with `app.db` patching (Thanks to @mja00, @Zha0yuE, @Pharaoh2k, @Miinnn98, and @Fenix46).",
+        "**ASLR disabled (`0x400000`) on 14.00-14.42:** Re-enabled fixed `0x400000` base address support on `14.xx` without debug registers for cheats, trainers, and mods (Thanks to @Pharaoh2k).",
+        "**Syscall User Dispatch (SUD) kekcall `#8`:** Added optional SUD support (`include/kstuff_sud.h`, 256 slots) for userspace syscall interception/emulation tooling on PS5, completely inert unless explicitly opted into (Thanks to @youss17x and @drakmor).",
+        "**Expired license bypass on 14.20 & 14.22:** Completed license expiry coverage for `14.20` and `14.22` (Thanks to @mja00).",
+        "**Full shutdown/reboot & Rest Mode lifecycle hardening:** Guarded full shutdown/reboot states (`SHUTDOWN_ON_GOING`), quiesced ShellUI patching cleanly during shutdown/resume, restored `security_flags` cleanly across timed-out/cancelled transitions, and prevented `fpkg_manager` init failure from dropping resident kstuff (Thanks to @Pharaoh2k and @niakw)."
       ]
     }
   ],
